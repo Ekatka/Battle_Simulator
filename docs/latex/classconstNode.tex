@@ -1,0 +1,76 @@
+\doxysection{const\+Node Class Reference}
+\hypertarget{classconstNode}{}\label{classconstNode}\index{constNode@{constNode}}
+
+
+constant node  
+
+
+
+
+{\ttfamily \#include $<$Evaluator.\+h$>$}
+
+
+
+Inheritance diagram for const\+Node\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=285pt]{classconstNode__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for const\+Node\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=285pt]{classconstNode__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classconstNode_ad75431212070b32cba0431e7d52bbe0d}\label{classconstNode_ad75431212070b32cba0431e7d52bbe0d} 
+{\bfseries const\+Node} (val\+\_\+t k)
+\item 
+val\+\_\+t \mbox{\hyperlink{classconstNode_ad53e0aff3a0a3145065e73e63ffe4c24}{eval}} (Vars\+Map \&Vars) const override
+\begin{DoxyCompactList}\small\item\em Evaluate the node. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classconstNode_abb27c643f66cfb772765d08f5851c5a7}\label{classconstNode_abb27c643f66cfb772765d08f5851c5a7} 
+val\+\_\+t {\bfseries value}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+constant node 
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classconstNode_ad53e0aff3a0a3145065e73e63ffe4c24}\index{constNode@{constNode}!eval@{eval}}
+\index{eval@{eval}!constNode@{constNode}}
+\doxysubsubsection{\texorpdfstring{eval()}{eval()}}
+{\footnotesize\ttfamily \label{classconstNode_ad53e0aff3a0a3145065e73e63ffe4c24} 
+val\+\_\+t const\+Node\+::eval (\begin{DoxyParamCaption}\item[{Vars\+Map \&}]{Vars}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Evaluate the node. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em Vars} & Map of variables and their values \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Value of the node 
+\end{DoxyReturn}
+
+
+Implements \mbox{\hyperlink{classAbstractNode_a94568e13c3ad35ee7b5fb9a486cacaaa}{Abstract\+Node}}.
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+src/Evaluator.\+h\end{DoxyCompactItemize}

@@ -1,0 +1,102 @@
+\doxysection{Obstacle Class Reference}
+\hypertarget{classObstacle}{}\label{classObstacle}\index{Obstacle@{Obstacle}}
+
+
+Class for \doxylink{classObstacle}{Obstacle} -\/ what unit is required to pass the obstacle.  
+
+
+
+
+{\ttfamily \#include $<$Terrain.\+h$>$}
+
+
+
+Inheritance diagram for Obstacle\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classObstacle__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Obstacle\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classObstacle__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classObstacle_a6091c23825811436ada1ea0e5432d5ad}\label{classObstacle_a6091c23825811436ada1ea0e5432d5ad} 
+virtual string {\bfseries name} () const =0
+\item 
+virtual const \mbox{\hyperlink{classUnit}{Unit}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classObstacle_af8b963e3cd1ef74a4a614b7dc2b8b2f9}{required\+Unit}} () const
+\begin{DoxyCompactList}\small\item\em Get the unit required to pass the obstacle. \end{DoxyCompactList}\item 
+\Hypertarget{classObstacle_a058efdfa7265654d7f3c63fe9c58611e}\label{classObstacle_a058efdfa7265654d7f3c63fe9c58611e} 
+virtual int {\bfseries get\+Code} () const =0
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classObstacle_a5dea99427b309d0bd2fea925343978ec}\label{classObstacle_a5dea99427b309d0bd2fea925343978ec} 
+static int {\bfseries num\+Of\+Obstacles} ()
+\begin{DoxyCompactList}\small\item\em Returns the number of obstacle types. \end{DoxyCompactList}\item 
+static unique\+\_\+ptr$<$ \mbox{\hyperlink{classObstacle}{Obstacle}} $>$ \mbox{\hyperlink{classObstacle_aec457ebea6d1bf78f17d3fb564ce0ef1}{create\+Obstacle\+By\+Index}} (int index)
+\begin{DoxyCompactList}\small\item\em Creates an obstacle object based on the given index, called by \doxylink{classGame_a5601341b2df25e4a1c7bda8dcadb4c2b}{Game\+::generate\+Game\+Field}. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Class for \doxylink{classObstacle}{Obstacle} -\/ what unit is required to pass the obstacle. 
+
+\hypertarget{classObstacle_autotoc_md2}{}\doxysubsubsubsection{\texorpdfstring{Adding a new obstacle type}{Adding a new obstacle type}}\label{classObstacle_autotoc_md2}
+
+\begin{DoxyEnumerate}
+\item Declare a new class deriving from \doxylink{classObstacle}{Obstacle}
+\item Implement {\ttfamily name()}, {\ttfamily \doxylink{classObstacle_af8b963e3cd1ef74a4a614b7dc2b8b2f9}{required\+Unit()}}, and {\ttfamily get\+Code()} in {\ttfamily Obstacle.\+cpp}.
+\item Add obstacle to \doxylink{classObstacle_aec457ebea6d1bf78f17d3fb564ce0ef1}{Obstacle\+::create\+Obstacle\+By\+Index}
+\item add +1 in \doxylink{classObstacle_a5dea99427b309d0bd2fea925343978ec}{num\+Of\+Obstacles()}
+\item modify coding\+Documentation.\+md 
+\end{DoxyEnumerate}
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classObstacle_aec457ebea6d1bf78f17d3fb564ce0ef1}\index{Obstacle@{Obstacle}!createObstacleByIndex@{createObstacleByIndex}}
+\index{createObstacleByIndex@{createObstacleByIndex}!Obstacle@{Obstacle}}
+\doxysubsubsection{\texorpdfstring{createObstacleByIndex()}{createObstacleByIndex()}}
+{\footnotesize\ttfamily \label{classObstacle_aec457ebea6d1bf78f17d3fb564ce0ef1} 
+std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classObstacle}{Obstacle}} $>$ Obstacle\+::create\+Obstacle\+By\+Index (\begin{DoxyParamCaption}\item[{int}]{index}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Creates an obstacle object based on the given index, called by \doxylink{classGame_a5601341b2df25e4a1c7bda8dcadb4c2b}{Game\+::generate\+Game\+Field}. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em index} & \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the created obstacle object 
+\end{DoxyReturn}
+\Hypertarget{classObstacle_af8b963e3cd1ef74a4a614b7dc2b8b2f9}\index{Obstacle@{Obstacle}!requiredUnit@{requiredUnit}}
+\index{requiredUnit@{requiredUnit}!Obstacle@{Obstacle}}
+\doxysubsubsection{\texorpdfstring{requiredUnit()}{requiredUnit()}}
+{\footnotesize\ttfamily \label{classObstacle_af8b963e3cd1ef74a4a614b7dc2b8b2f9} 
+virtual const \mbox{\hyperlink{classUnit}{Unit}} \texorpdfstring{$\ast$}{*} Obstacle\+::required\+Unit (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Get the unit required to pass the obstacle. 
+
+
+
+Reimplemented in \mbox{\hyperlink{classCliff_ab89d7f9879f4154c8c4b5e7ce98dabd1}{Cliff}}, and \mbox{\hyperlink{classRiver_a761aa8be7d90ae3883507126020832eb}{River}}.
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+src/Terrain.\+h\item 
+src/Terrain.\+cpp\end{DoxyCompactItemize}

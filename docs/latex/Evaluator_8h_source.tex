@@ -1,0 +1,225 @@
+\doxysection{Evaluator.\+h}
+\hypertarget{Evaluator_8h_source}{}\label{Evaluator_8h_source}\index{src/Evaluator.h@{src/Evaluator.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ EVALUATOR\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ EVALUATOR\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <memory>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <unordered\_map>}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <stdexcept>}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <iostream>}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <fstream>}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <memory>}\ }
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ <sstream>}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ <limits>}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ <unordered\_map>}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#include\ <random>}}
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#include\ "{}Unit.h"{}}}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00018\ \textcolor{keyword}{using\ namespace\ }std;}
+\DoxyCodeLine{00019\ \textcolor{keyword}{using\ }VarsMap\ =\ unordered\_map<string,\ int>;}
+\DoxyCodeLine{00020\ \textcolor{keyword}{using\ }val\_t\ =\ int;}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00024\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classAbstractNode}{AbstractNode}}\ \{}
+\DoxyCodeLine{00025\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00029\ \ \ \ \ \textcolor{keyword}{virtual}\ val\_t\ \mbox{\hyperlink{classAbstractNode_a94568e13c3ad35ee7b5fb9a486cacaaa}{eval}}(VarsMap\&\ Vars)\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{classAbstractNode}{\string~AbstractNode}}()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00031\ \};}
+\DoxyCodeLine{00034\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classAbstractBoolNode}{AbstractBoolNode}}\ \{}
+\DoxyCodeLine{00035\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00039\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classAbstractBoolNode_a9e776dd271630e5a06961856e94238e3}{eval}}(VarsMap\&\ Vars)\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00040\ \ \ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{classAbstractBoolNode}{\string~AbstractBoolNode}}()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00041\ \};}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00043\ \textcolor{keyword}{using\ }owner\_ptr\_t\ =\ unique\_ptr<AbstractNode>;}
+\DoxyCodeLine{00044\ \textcolor{keyword}{using\ }bool\_ptr\ =\ unique\_ptr<AbstractBoolNode>;}
+\DoxyCodeLine{00046\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classEvaluator_a1bd478f8ac379451cd91431754f2aef8}{Evaluator}}\ \{}
+\DoxyCodeLine{00047\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00051\ \ \ \ \ \mbox{\hyperlink{classEvaluator_a1bd478f8ac379451cd91431754f2aef8}{Evaluator}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ exprToParse,\ \textcolor{keyword}{const}\ vector<int>\&\ \mbox{\hyperlink{classEvaluator_a8449dcad6f39d8f62b6ddb154aa4f07c}{unitsAlive}});}
+\DoxyCodeLine{00053\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classEvaluator_a4e8edcd3bc987e9c60d063b2a5b7cf56}{parse}}();\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00057\ \ \ \ \ bool\_ptr\ \mbox{\hyperlink{classEvaluator_aad1fb0a21ac48c920899f50ee757fc07}{ParseCondition}}();\ \ \ \ \ \ \ }
+\DoxyCodeLine{00061\ \ \ \ \ val\_t\ \mbox{\hyperlink{classEvaluator_aa8a087b08a251a14200101923447b608}{eval}}(VarsMap\&\ Vars);}
+\DoxyCodeLine{00065\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ \mbox{\hyperlink{classUnit}{Unit}}*\ \mbox{\hyperlink{classEvaluator_a292eed920234870bb5f6f31c05ad1b4f}{findUnitByNameForEvaluator}}(\textcolor{keyword}{const}\ std::string\&\ name);}
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00067\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00069\ \ \ \ \ unique\_ptr<istringstream>\ \mbox{\hyperlink{classEvaluator_a0080b9cc8c94c94a3c08cddd389b9d44}{s\_}};}
+\DoxyCodeLine{00071\ \ \ \ \ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{classEvaluator_a7eb0ec96db08d68a2285443de8e11bd2}{next\_}};}
+\DoxyCodeLine{00073\ \ \ \ \ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{classEvaluator_a3c6b2609b0e957e08d5eeb1931f93ae9}{cur\_}};}
+\DoxyCodeLine{00075\ \ \ \ \ owner\_ptr\_t\ \mbox{\hyperlink{classEvaluator_a695714825a7dfd9e60a2803dc1728e44}{root}}\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00077\ \ \ \ \ \textcolor{keyword}{const}\ vector<int>\&\ \mbox{\hyperlink{classEvaluator_a8449dcad6f39d8f62b6ddb154aa4f07c}{unitsAlive}};}
+\DoxyCodeLine{00078\ }
+\DoxyCodeLine{00079\ \ \ \ \ \textcolor{comment}{//\ parse\ functions}}
+\DoxyCodeLine{00080\ \ \ \ \ owner\_ptr\_t\ \mbox{\hyperlink{classEvaluator_a3958f21d7a647af5fc54c0c45056c079}{ParseA}}();\ \ \ }
+\DoxyCodeLine{00081\ \ \ \ \ owner\_ptr\_t\ \mbox{\hyperlink{classEvaluator_a07e3c23b3f834865e536d1250108d91f}{ParseM}}();\ \ \ }
+\DoxyCodeLine{00082\ \ \ \ \ owner\_ptr\_t\ \mbox{\hyperlink{classEvaluator_a4dc47fc4d42a122efdff817d8d2781bd}{ParseT}}();\ \ \ }
+\DoxyCodeLine{00083\ \ \ \ \ bool\_ptr\ \mbox{\hyperlink{classEvaluator_a3432ed851003f7bd219a7e47bc7fb007}{ParseOr}}();}
+\DoxyCodeLine{00084\ \ \ \ \ bool\_ptr\ \mbox{\hyperlink{classEvaluator_a2529fcd6afa1f0c5039cbca519d47c91}{ParseAnd}}();}
+\DoxyCodeLine{00085\ \ \ \ \ bool\_ptr\ \mbox{\hyperlink{classEvaluator_aed6bba6b413f3742768b32e83e1f2490}{ParseLast}}();}
+\DoxyCodeLine{00086\ \ \ \ \ bool\_ptr\ \mbox{\hyperlink{classEvaluator_a97b3e2428641627db62f687909835344}{ParseComparison}}();}
+\DoxyCodeLine{00088\ \ \ \ \ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{classEvaluator_a5896830c57873925cb22c1a0fbd21f7d}{next}}();}
+\DoxyCodeLine{00090\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classEvaluator_a34c592fc54d1c8fed7f181944b32eefb}{eat}}();}
+\DoxyCodeLine{00092\ \ \ \ \ \textcolor{keywordtype}{string}\ \mbox{\hyperlink{classEvaluator_a93932e263094519ddf233b1e2e00b4a6}{eatIdentifier}}();}
+\DoxyCodeLine{00094\ \ \ \ \ val\_t\ \mbox{\hyperlink{classEvaluator_a3cdca420243f28e534c909c6bc14be40}{eatNumber}}();}
+\DoxyCodeLine{00099\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classEvaluator_a5f8ffdeb9f0b8447628b26cea7708e08}{UnitCountByName}}(\textcolor{keyword}{const}\ std::string\&\ name,\ \textcolor{keyword}{const}\ std::vector<int>\&\ \mbox{\hyperlink{classEvaluator_a8449dcad6f39d8f62b6ddb154aa4f07c}{unitsAlive}});}
+\DoxyCodeLine{00100\ \};}
+\DoxyCodeLine{00101\ }
+\DoxyCodeLine{00103\ \textcolor{keyword}{class\ }NotNode\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classAbstractBoolNode}{AbstractBoolNode}}\ \{}
+\DoxyCodeLine{00104\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00105\ \ \ \ \ bool\_ptr\ expr;}
+\DoxyCodeLine{00106\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00107\ \ \ \ \ NotNode(bool\_ptr\&\&\ e)\ :\ expr(move(e))\ \{\}}
+\DoxyCodeLine{00108\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classNotNode_a8c6620d3be6c844346773648aa51683c}{eval}}(VarsMap\&\ Vars)\textcolor{keyword}{\ const\ override\ }\{}
+\DoxyCodeLine{00109\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ !expr-\/>eval(Vars);}
+\DoxyCodeLine{00110\ \ \ \ \ \}}
+\DoxyCodeLine{00111\ \};}
+\DoxyCodeLine{00113\ \textcolor{keyword}{class\ }AndNode\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classAbstractBoolNode}{AbstractBoolNode}}\ \{}
+\DoxyCodeLine{00114\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00115\ \ \ \ \ bool\_ptr\ left\_,\ right\_;}
+\DoxyCodeLine{00116\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00117\ \ \ \ \ AndNode(bool\_ptr\&\&\ left,\ bool\_ptr\&\&\ right)\ :\ left\_(move(left)),\ right\_(move(right))\ \{\}}
+\DoxyCodeLine{00118\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classAndNode_ab7950f25394808e88e97b5df9ea0ce40}{eval}}(VarsMap\&\ Vars)\textcolor{keyword}{\ const\ override\ }\{}
+\DoxyCodeLine{00119\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ left\_-\/>eval(Vars)\ \&\&\ right\_-\/>eval(Vars);}
+\DoxyCodeLine{00120\ \ \ \ \ \}}
+\DoxyCodeLine{00121\ \};}
+\DoxyCodeLine{00122\ }
+\DoxyCodeLine{00124\ \textcolor{keyword}{class\ }OrNode\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classAbstractBoolNode}{AbstractBoolNode}}\ \{}
+\DoxyCodeLine{00125\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00126\ \ \ \ \ bool\_ptr\ left\_,\ right\_;\ }
+\DoxyCodeLine{00127\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00128\ \ \ \ \ OrNode(bool\_ptr\&\&\ left,\ bool\_ptr\&\&\ right)\ :\ left\_(move(left)),\ right\_(move(right))\ \{\}}
+\DoxyCodeLine{00129\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classOrNode_a19807f05d41f243f4734277813e9e722}{eval}}(VarsMap\&\ Vars)\textcolor{keyword}{\ const\ override\ }\{}
+\DoxyCodeLine{00130\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ left\_-\/>eval(Vars)\ ||\ right\_-\/>eval(Vars);}
+\DoxyCodeLine{00131\ \ \ \ \ \}}
+\DoxyCodeLine{00132\ \};}
+\DoxyCodeLine{00133\ }
+\DoxyCodeLine{00135\ \textcolor{keyword}{class\ }CompareNode\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classAbstractBoolNode}{AbstractBoolNode}}\ \{}
+\DoxyCodeLine{00136\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00137\ \ \ \ \ owner\_ptr\_t\ left\_,\ right\_;}
+\DoxyCodeLine{00138\ \ \ \ \ \textcolor{keywordtype}{string}\ op\_;}
+\DoxyCodeLine{00139\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00140\ \ \ \ \ CompareNode(owner\_ptr\_t\&\&\ left,\ owner\_ptr\_t\&\&\ right,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ op)\ :\ left\_(move(left)),\ right\_(move(right)),\ op\_(op)\ \{\}}
+\DoxyCodeLine{00141\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classCompareNode_a792986f851bb7fbc1ccb67450e0a39d7}{eval}}(VarsMap\&\ Vars)\textcolor{keyword}{\ const\ override\ }\{}
+\DoxyCodeLine{00142\ \ \ \ \ \ \ \ \ val\_t\ l\ =\ left\_-\/>eval(Vars);}
+\DoxyCodeLine{00143\ \ \ \ \ \ \ \ \ val\_t\ r\ =\ right\_-\/>eval(Vars);}
+\DoxyCodeLine{00144\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (op\_\ ==\ \textcolor{stringliteral}{"{}=="{}})\ \textcolor{keywordflow}{return}\ l\ ==\ r;}
+\DoxyCodeLine{00145\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (op\_\ ==\ \textcolor{stringliteral}{"{}!="{}})\ \textcolor{keywordflow}{return}\ l\ !=\ r;}
+\DoxyCodeLine{00146\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (op\_\ ==\ \textcolor{stringliteral}{"{}<"{}})\ \textcolor{keywordflow}{return}\ l\ <\ r;}
+\DoxyCodeLine{00147\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (op\_\ ==\ \textcolor{stringliteral}{"{}>"{}})\ \textcolor{keywordflow}{return}\ l\ >\ r;}
+\DoxyCodeLine{00148\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (op\_\ ==\ \textcolor{stringliteral}{"{}<="{}})\ \textcolor{keywordflow}{return}\ l\ <=\ r;}
+\DoxyCodeLine{00149\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (op\_\ ==\ \textcolor{stringliteral}{"{}>="{}})\ \textcolor{keywordflow}{return}\ l\ >=\ r;}
+\DoxyCodeLine{00150\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{throw}\ runtime\_error(\textcolor{stringliteral}{"{}Invalid\ comparison:\ "{}}\ +\ op\_);}
+\DoxyCodeLine{00151\ \ \ \ \ \}}
+\DoxyCodeLine{00152\ \};}
+\DoxyCodeLine{00154\ \textcolor{keyword}{class\ }PlusNode:\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classAbstractNode}{AbstractNode}}\{}
+\DoxyCodeLine{00155\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00156\ \ \ \ \ owner\_ptr\_t\ left\_,\ right\_;\ }
+\DoxyCodeLine{00157\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00158\ \ \ \ \ PlusNode(owner\_ptr\_t\&\&\ left,\ owner\_ptr\_t\&\&\ right):}
+\DoxyCodeLine{00159\ \ \ \ \ \ \ \ \ left\_(move(left)),\ right\_(move(right))}
+\DoxyCodeLine{00160\ \ \ \ \ \ \ \ \ \{\}\ \ \ }
+\DoxyCodeLine{00161\ \ \ \ \ val\_t\ \mbox{\hyperlink{classPlusNode_a848aedc47cb4fb7e9b98988312a63c50}{eval}}(VarsMap\&\ Vars)\textcolor{keyword}{\ const\ override}\{}
+\DoxyCodeLine{00162\ \ \ \ \ \ \ \ \ val\_t\ value\ =\ left\_-\/>eval(Vars)\ +\ right\_-\/>eval(Vars);}
+\DoxyCodeLine{00163\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ value;}
+\DoxyCodeLine{00164\ \ \ \ \ \}}
+\DoxyCodeLine{00165\ \};}
+\DoxyCodeLine{00167\ \textcolor{keyword}{class\ }MinusNode\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classAbstractNode}{AbstractNode}}\{}
+\DoxyCodeLine{00168\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00169\ \ \ \ \ owner\_ptr\_t\ left\_,\ right\_;\ }
+\DoxyCodeLine{00170\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00171\ \ \ \ \ MinusNode(owner\_ptr\_t\&\&\ left,\ owner\_ptr\_t\&\&\ right):}
+\DoxyCodeLine{00172\ \ \ \ \ \ \ \ \ left\_(move(left)),\ right\_(move(right))}
+\DoxyCodeLine{00173\ \ \ \ \ \ \ \ \ \{\}\ \ \ }
+\DoxyCodeLine{00174\ \ \ \ \ val\_t\ \mbox{\hyperlink{classMinusNode_ab1f58299d6624068c74c3f302e5f1fd8}{eval}}(VarsMap\&\ Vars)\textcolor{keyword}{\ const\ override}\{}
+\DoxyCodeLine{00175\ \ \ \ \ \ \ \ \ val\_t\ value\ =\ left\_-\/>eval(Vars)\ -\/\ right\_-\/>eval(Vars);}
+\DoxyCodeLine{00176\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ value;}
+\DoxyCodeLine{00177\ \ \ \ \ \}}
+\DoxyCodeLine{00178\ \};}
+\DoxyCodeLine{00180\ \textcolor{keyword}{class\ }TimesNode\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classAbstractNode}{AbstractNode}}\{}
+\DoxyCodeLine{00181\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00182\ \ \ \ \ owner\_ptr\_t\ left\_,\ right\_;}
+\DoxyCodeLine{00183\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00184\ \ \ \ \ TimesNode(owner\_ptr\_t\&\&\ left,\ owner\_ptr\_t\&\&\ right):\ left\_(move(left)),\ right\_(move(right))\{\}}
+\DoxyCodeLine{00185\ \ \ \ \ val\_t\ \mbox{\hyperlink{classTimesNode_ac59421a2a5abc167656d56b5697b3a74}{eval}}(VarsMap\&\ Vars)\textcolor{keyword}{\ const\ override}\{}
+\DoxyCodeLine{00186\ \ \ \ \ \ \ \ \ val\_t\ value\ =\ left\_-\/>eval(Vars)\ *\ right\_-\/>eval(Vars);}
+\DoxyCodeLine{00187\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ value;}
+\DoxyCodeLine{00188\ \ \ \ \ \}}
+\DoxyCodeLine{00189\ \};}
+\DoxyCodeLine{00191\ \textcolor{keyword}{class\ }DivideNode:\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classAbstractNode}{AbstractNode}}\{}
+\DoxyCodeLine{00192\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00193\ \ \ \ \ owner\_ptr\_t\ left\_,\ right\_;}
+\DoxyCodeLine{00194\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00195\ \ \ \ \ DivideNode(owner\_ptr\_t\&\&\ left,\ owner\_ptr\_t\&\&\ right):\ left\_(move(left)),\ right\_(move(right))\{\}}
+\DoxyCodeLine{00196\ \ \ \ \ val\_t\ \mbox{\hyperlink{classDivideNode_a45d7b18df181160d0ca809445a374cd4}{eval}}(VarsMap\&\ Vars)\textcolor{keyword}{\ const\ override}\{}
+\DoxyCodeLine{00197\ \ \ \ \ \ \ \ \ val\_t\ rightv\ =\ right\_-\/>eval(Vars);}
+\DoxyCodeLine{00198\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (rightv\ ==\ 0)\{}
+\DoxyCodeLine{00199\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{throw}\ runtime\_error(\textcolor{stringliteral}{"{}Zero\ division"{}});\ \ }
+\DoxyCodeLine{00200\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00201\ \ \ \ \ \ \ \ \ val\_t\ value\ =\ left\_-\/>eval(Vars)\ /\ right\_-\/>eval(Vars);}
+\DoxyCodeLine{00202\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ value;}
+\DoxyCodeLine{00203\ \ \ \ \ \}}
+\DoxyCodeLine{00204\ \};}
+\DoxyCodeLine{00206\ \textcolor{keyword}{class\ }constNode\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classAbstractNode}{AbstractNode}}\{}
+\DoxyCodeLine{00207\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00208\ \ \ \ \ val\_t\ value;}
+\DoxyCodeLine{00209\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00210\ \ \ \ \ constNode(val\_t\ k)\ :\ value(k)\ \{\}}
+\DoxyCodeLine{00211\ \ \ \ \ val\_t\ \mbox{\hyperlink{classconstNode_ad53e0aff3a0a3145065e73e63ffe4c24}{eval}}(VarsMap\&\ Vars)\textcolor{keyword}{\ const\ override}\{}
+\DoxyCodeLine{00212\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ value;}
+\DoxyCodeLine{00213\ \ \ \ \ \}}
+\DoxyCodeLine{00214\ \};}
+\DoxyCodeLine{00216\ \textcolor{keyword}{class\ }FunctionNode\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classAbstractNode}{AbstractNode}}\{}
+\DoxyCodeLine{00217\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00218\ \ \ \ \ \textcolor{keywordtype}{string}\ functionName;}
+\DoxyCodeLine{00219\ \ \ \ \ \textcolor{keyword}{const}\ vector<int>\&\ unitsAlive;}
+\DoxyCodeLine{00220\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00221\ \ \ \ \ FunctionNode(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ name,\ \textcolor{keyword}{const}\ vector<int>\&\ unitsAlive\_)\ :\ functionName(name),\ unitsAlive(unitsAlive\_)\{\}}
+\DoxyCodeLine{00222\ \ \ \ \ val\_t\ \mbox{\hyperlink{classFunctionNode_ad48648a082e7094f37562865e9033245}{eval}}(VarsMap\&\ Vars)\textcolor{keyword}{\ const\ override\ }\{}
+\DoxyCodeLine{00223\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{classUnit}{Unit}}*\ unit\ =\ \mbox{\hyperlink{classEvaluator_a292eed920234870bb5f6f31c05ad1b4f}{Evaluator::findUnitByNameForEvaluator}}(functionName);}
+\DoxyCodeLine{00224\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (unit)\ \{}
+\DoxyCodeLine{00225\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ unitsAlive.at(unit-\/>\mbox{\hyperlink{classUnit_a562101ae64df3b19b3a395fdfa4a4228}{getPosition}}());}
+\DoxyCodeLine{00226\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00227\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (Vars.find(functionName)\ ==\ Vars.end())\ \{}
+\DoxyCodeLine{00228\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{throw}\ runtime\_error(\textcolor{stringliteral}{"{}Function\ not\ found:\ "{}}\ +\ functionName);}
+\DoxyCodeLine{00229\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00230\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ Vars[functionName];}
+\DoxyCodeLine{00231\ \ \ \ \ \}}
+\DoxyCodeLine{00232\ \};}
+\DoxyCodeLine{00234\ \textcolor{keyword}{class\ }VarNode\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classAbstractNode}{AbstractNode}}\{}
+\DoxyCodeLine{00235\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00236\ \ \ \ \ \textcolor{keywordtype}{string}\ varName;}
+\DoxyCodeLine{00237\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00238\ \ \ \ \ VarNode(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ name)\ :\ varName(name)\ \{\}}
+\DoxyCodeLine{00239\ \ \ \ \ val\_t\ \mbox{\hyperlink{classVarNode_a86b68b81d6ad9247d9fb6017eb870cbe}{eval}}(VarsMap\&\ Vars)\textcolor{keyword}{\ const\ override}\{\ }
+\DoxyCodeLine{00240\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (Vars.find(varName)\ ==\ Vars.end())\ \{}
+\DoxyCodeLine{00241\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{throw}\ runtime\_error(\textcolor{stringliteral}{"{}Variable\ not\ found:\ "{}}\ +\ varName);}
+\DoxyCodeLine{00242\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00243\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ Vars[varName];}
+\DoxyCodeLine{00244\ \ \ \ \ \}}
+\DoxyCodeLine{00245\ \};}
+\DoxyCodeLine{00246\ }
+\DoxyCodeLine{00248\ \textcolor{keyword}{class\ }RandNode\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classAbstractNode}{AbstractNode}}\{}
+\DoxyCodeLine{00249\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00250\ \ \ \ \ owner\_ptr\_t\ minNode,\ maxNode;}
+\DoxyCodeLine{00251\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00252\ \ \ \ \ RandNode(owner\_ptr\_t\ min,\ owner\_ptr\_t\ max)\ :\ minNode(move(min)),\ maxNode(move(max))\ \{\}}
+\DoxyCodeLine{00253\ \ \ \ \ val\_t\ \mbox{\hyperlink{classRandNode_adb64d0e524d314c6f1acede7f4635f32}{eval}}(VarsMap\&\ Vars)\textcolor{keyword}{\ const\ override\ }\{}
+\DoxyCodeLine{00254\ \ \ \ \ \ \ \ \ val\_t\ min\ =\ minNode-\/>eval(Vars);}
+\DoxyCodeLine{00255\ \ \ \ \ \ \ \ \ val\_t\ max\ =\ maxNode-\/>eval(Vars);}
+\DoxyCodeLine{00256\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (min\ >\ max)\ \{}
+\DoxyCodeLine{00257\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{throw}\ runtime\_error(\textcolor{stringliteral}{"{}Invalid\ range\ for\ random\ number"{}});}
+\DoxyCodeLine{00258\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00259\ \ \ \ \ \ \ \ \ random\_device\ rd;}
+\DoxyCodeLine{00260\ \ \ \ \ \ \ \ \ mt19937\ gen(rd());}
+\DoxyCodeLine{00261\ \ \ \ \ \ \ \ \ uniform\_int\_distribution<>\ dis(min,\ max);}
+\DoxyCodeLine{00262\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ dis(gen);}
+\DoxyCodeLine{00263\ \ \ \ \ \}}
+\DoxyCodeLine{00264\ \};}
+\DoxyCodeLine{00265\ }
+\DoxyCodeLine{00266\ }
+\DoxyCodeLine{00267\ }
+\DoxyCodeLine{00268\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ EVALUATOR\_H}}
+
+\end{DoxyCode}

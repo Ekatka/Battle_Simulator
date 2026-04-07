@@ -1,0 +1,13 @@
+<map id="Unit" name="Unit">
+<area shape="rect" id="Node000001" title="Class template for all units in the game." alt="" coords="474,5,793,146"/>
+<area shape="rect" id="Node000002" href="$classConstructors.html" title="Class for Constructors unit." alt="" coords="5,194,237,296"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="461,129,250,197,238,201,236,196,248,191,459,124"/>
+<area shape="rect" id="Node000003" href="$classHeavy.html" title="Class for Heavy unit." alt="" coords="261,194,493,296"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="516,157,455,196,452,192,513,152"/>
+<area shape="rect" id="Node000004" href="$classHorse.html" title="Class for Horse unit." alt="" coords="517,194,749,296"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="636,161,636,194,631,194,631,161"/>
+<area shape="rect" id="Node000005" href="$classLight.html" title="Class for Light unit." alt="" coords="773,194,1005,296"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="754,152,815,192,812,196,751,157"/>
+<area shape="rect" id="Node000006" href="$classNormal.html" title="Class for Normal unit." alt="" coords="1029,194,1261,296"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="808,124,1018,191,1031,196,1029,201,1016,197,806,129"/>
+</map>

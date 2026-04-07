@@ -1,0 +1,95 @@
+\doxysection{Plain Class Reference}
+\hypertarget{classPlain}{}\label{classPlain}\index{Plain@{Plain}}
+
+
+Class for \doxylink{classPlain}{Plain} terrain.  
+
+
+
+
+{\ttfamily \#include $<$Terrain.\+h$>$}
+
+
+
+Inheritance diagram for Plain\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classPlain__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Plain\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classPlain__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+string \mbox{\hyperlink{classPlain_a64fa33b1ab44a5edd6f9705530bc9898}{get\+Name}} () const override
+\item 
+double \mbox{\hyperlink{classPlain_a595e9b3a516e46e27471d03ad7cea554}{get\+Effectiveness}} (const \mbox{\hyperlink{classUnit}{Unit}} \&unit) const override
+\begin{DoxyCompactList}\small\item\em Get the effectiveness of the terrain for a given unit. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classPlain_a7b4a337bead11c3ebf5ce5b8d72d13b2}{get\+Code}} () const override
+\begin{DoxyCompactList}\small\item\em Get the code of the terrain. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Additional Inherited Members}
+\doxysubsection*{Static Public Member Functions inherited from \mbox{\hyperlink{classTerrain}{Terrain}}}
+\begin{DoxyCompactItemize}
+\item 
+static int {\bfseries num\+Of\+Terrains} ()
+\begin{DoxyCompactList}\small\item\em Returns the number of terrain types. \end{DoxyCompactList}\item 
+static unique\+\_\+ptr$<$ \mbox{\hyperlink{classTerrain}{Terrain}} $>$ \mbox{\hyperlink{classTerrain_a46719ff5063262a316fe2bd7ce16a02f}{create\+Terrain\+By\+Index}} (int index)
+\begin{DoxyCompactList}\small\item\em Creates a terrain object based on the given index, called by \doxylink{classGame_a5601341b2df25e4a1c7bda8dcadb4c2b}{Game\+::generate\+Game\+Field}. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Class for \doxylink{classPlain}{Plain} terrain. 
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classPlain_a7b4a337bead11c3ebf5ce5b8d72d13b2}\index{Plain@{Plain}!getCode@{getCode}}
+\index{getCode@{getCode}!Plain@{Plain}}
+\doxysubsubsection{\texorpdfstring{getCode()}{getCode()}}
+{\footnotesize\ttfamily \label{classPlain_a7b4a337bead11c3ebf5ce5b8d72d13b2} 
+int Plain\+::get\+Code (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Get the code of the terrain. 
+
+
+
+Implements \mbox{\hyperlink{classTerrain_a8dc7ff9498acc42cf36662c0d05dabe7}{Terrain}}.
+
+\Hypertarget{classPlain_a595e9b3a516e46e27471d03ad7cea554}\index{Plain@{Plain}!getEffectiveness@{getEffectiveness}}
+\index{getEffectiveness@{getEffectiveness}!Plain@{Plain}}
+\doxysubsubsection{\texorpdfstring{getEffectiveness()}{getEffectiveness()}}
+{\footnotesize\ttfamily \label{classPlain_a595e9b3a516e46e27471d03ad7cea554} 
+double Plain\+::get\+Effectiveness (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classUnit}{Unit}} \&}]{unit}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Get the effectiveness of the terrain for a given unit. 
+
+
+
+Implements \mbox{\hyperlink{classTerrain_a977ec8bb09f92f92297a00a650c55349}{Terrain}}.
+
+\Hypertarget{classPlain_a64fa33b1ab44a5edd6f9705530bc9898}\index{Plain@{Plain}!getName@{getName}}
+\index{getName@{getName}!Plain@{Plain}}
+\doxysubsubsection{\texorpdfstring{getName()}{getName()}}
+{\footnotesize\ttfamily \label{classPlain_a64fa33b1ab44a5edd6f9705530bc9898} 
+string Plain\+::get\+Name (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classTerrain}{Terrain}}.
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+src/Terrain.\+h\end{DoxyCompactItemize}

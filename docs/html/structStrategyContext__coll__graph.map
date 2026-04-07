@@ -1,0 +1,7 @@
+<map id="StrategyContext" name="StrategyContext">
+<area shape="rect" id="Node000001" title="Context for the round." alt="" coords="291,227,519,329"/>
+<area shape="rect" id="Node000002" href="$classObstacle.html" title="Class for Obstacle &#45; what unit is required to pass the obstacle." alt="" coords="5,5,399,165"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="288,163,342,214,338,218,284,167"/>
+<area shape="rect" id="Node000003" href="$classTerrain.html" title="Class for terrain &#45; defines terrain effectiveness for each unit." alt="" coords="424,5,792,165"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="526,167,472,218,468,214,522,163"/>
+</map>

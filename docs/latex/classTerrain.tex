@@ -1,0 +1,115 @@
+\doxysection{Terrain Class Reference}
+\hypertarget{classTerrain}{}\label{classTerrain}\index{Terrain@{Terrain}}
+
+
+Class for terrain -\/ defines terrain effectiveness for each unit.  
+
+
+
+
+{\ttfamily \#include $<$Terrain.\+h$>$}
+
+
+
+Inheritance diagram for Terrain\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classTerrain__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Terrain\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classTerrain__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classTerrain_a9ce74269cd459fc6eba671bba3329388}\label{classTerrain_a9ce74269cd459fc6eba671bba3329388} 
+virtual string {\bfseries get\+Name} () const =0
+\item 
+virtual double \mbox{\hyperlink{classTerrain_a977ec8bb09f92f92297a00a650c55349}{get\+Effectiveness}} (const \mbox{\hyperlink{classUnit}{Unit}} \&unit) const =0
+\begin{DoxyCompactList}\small\item\em Get the effectiveness of the terrain for a given unit. \end{DoxyCompactList}\item 
+virtual int \mbox{\hyperlink{classTerrain_a8dc7ff9498acc42cf36662c0d05dabe7}{get\+Code}} () const =0
+\begin{DoxyCompactList}\small\item\em Get the code of the terrain. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classTerrain_a0256aad4149859a617139ff8aace4039}\label{classTerrain_a0256aad4149859a617139ff8aace4039} 
+static int {\bfseries num\+Of\+Terrains} ()
+\begin{DoxyCompactList}\small\item\em Returns the number of terrain types. \end{DoxyCompactList}\item 
+static unique\+\_\+ptr$<$ \mbox{\hyperlink{classTerrain}{Terrain}} $>$ \mbox{\hyperlink{classTerrain_a46719ff5063262a316fe2bd7ce16a02f}{create\+Terrain\+By\+Index}} (int index)
+\begin{DoxyCompactList}\small\item\em Creates a terrain object based on the given index, called by \doxylink{classGame_a5601341b2df25e4a1c7bda8dcadb4c2b}{Game\+::generate\+Game\+Field}. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Class for terrain -\/ defines terrain effectiveness for each unit. 
+
+\hypertarget{classTerrain_autotoc_md1}{}\doxysubsubsubsection{\texorpdfstring{Adding a new terrain type}{Adding a new terrain type}}\label{classTerrain_autotoc_md1}
+
+\begin{DoxyEnumerate}
+\item Declare a new class deriving from \doxylink{classTerrain}{Terrain}
+\item Implement {\ttfamily get\+Name()}, {\ttfamily \doxylink{classTerrain_a977ec8bb09f92f92297a00a650c55349}{get\+Effectiveness()}}, and {\ttfamily \doxylink{classTerrain_a8dc7ff9498acc42cf36662c0d05dabe7}{get\+Code()}} in {\ttfamily Terrain.\+cpp}.
+\item Add terrain to \doxylink{classTerrain_a46719ff5063262a316fe2bd7ce16a02f}{Terrain\+::create\+Terrain\+By\+Index}
+\item add +1 in \doxylink{classTerrain_a0256aad4149859a617139ff8aace4039}{num\+Of\+Terrains()}
+\item modify coding\+Documentation.\+md 
+\end{DoxyEnumerate}
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classTerrain_a46719ff5063262a316fe2bd7ce16a02f}\index{Terrain@{Terrain}!createTerrainByIndex@{createTerrainByIndex}}
+\index{createTerrainByIndex@{createTerrainByIndex}!Terrain@{Terrain}}
+\doxysubsubsection{\texorpdfstring{createTerrainByIndex()}{createTerrainByIndex()}}
+{\footnotesize\ttfamily \label{classTerrain_a46719ff5063262a316fe2bd7ce16a02f} 
+std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classTerrain}{Terrain}} $>$ Terrain\+::create\+Terrain\+By\+Index (\begin{DoxyParamCaption}\item[{int}]{index}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Creates a terrain object based on the given index, called by \doxylink{classGame_a5601341b2df25e4a1c7bda8dcadb4c2b}{Game\+::generate\+Game\+Field}. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em index} & \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the created terrain object 
+\end{DoxyReturn}
+\Hypertarget{classTerrain_a8dc7ff9498acc42cf36662c0d05dabe7}\index{Terrain@{Terrain}!getCode@{getCode}}
+\index{getCode@{getCode}!Terrain@{Terrain}}
+\doxysubsubsection{\texorpdfstring{getCode()}{getCode()}}
+{\footnotesize\ttfamily \label{classTerrain_a8dc7ff9498acc42cf36662c0d05dabe7} 
+virtual int Terrain\+::get\+Code (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Get the code of the terrain. 
+
+
+
+Implemented in \mbox{\hyperlink{classForest_a9f943ae2a45fcdefeaa0a7d488861b0a}{Forest}}, \mbox{\hyperlink{classMountains_a039df1d239be90fd71ae7c4be5b1f073}{Mountains}}, \mbox{\hyperlink{classPlain_a7b4a337bead11c3ebf5ce5b8d72d13b2}{Plain}}, and \mbox{\hyperlink{classSwamp_ad11f3d18ef2689ced3fbe3d90a65c6fa}{Swamp}}.
+
+\Hypertarget{classTerrain_a977ec8bb09f92f92297a00a650c55349}\index{Terrain@{Terrain}!getEffectiveness@{getEffectiveness}}
+\index{getEffectiveness@{getEffectiveness}!Terrain@{Terrain}}
+\doxysubsubsection{\texorpdfstring{getEffectiveness()}{getEffectiveness()}}
+{\footnotesize\ttfamily \label{classTerrain_a977ec8bb09f92f92297a00a650c55349} 
+virtual double Terrain\+::get\+Effectiveness (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classUnit}{Unit}} \&}]{unit}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Get the effectiveness of the terrain for a given unit. 
+
+
+
+Implemented in \mbox{\hyperlink{classForest_a94d6e2fede74d3626933abde5b74a52b}{Forest}}, \mbox{\hyperlink{classMountains_a23d30baa56d6eff7948e61ffdb08c214}{Mountains}}, \mbox{\hyperlink{classPlain_a595e9b3a516e46e27471d03ad7cea554}{Plain}}, and \mbox{\hyperlink{classSwamp_a5d2d93b5e372bcf824e06f52d9493e66}{Swamp}}.
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+src/Terrain.\+h\item 
+src/Terrain.\+cpp\end{DoxyCompactItemize}

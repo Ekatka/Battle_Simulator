@@ -1,0 +1,19 @@
+<map id="AbstractNode" name="AbstractNode">
+<area shape="rect" id="Node000001" title="Abstract node class, each has a function to evaluate itself." alt="" coords="1342,5,1615,88"/>
+<area shape="rect" id="Node000002" href="$classDivideNode.html" title="division node" alt="" coords="5,136,335,238"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1327,53,1131,60,886,75,617,100,481,118,348,139,336,141,335,136,347,133,480,112,616,95,886,70,1131,55,1327,48"/>
+<area shape="rect" id="Node000003" href="$classFunctionNode.html" title="function node, either returns a value that is in the Vars or returns the number of units alive" alt="" coords="360,136,778,238"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="1327,66,1075,96,791,139,778,141,778,136,790,133,1075,91,1327,61"/>
+<area shape="rect" id="Node000004" href="$classMinusNode.html" title="subtraction node" alt="" coords="802,136,1130,238"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="1328,89,1143,139,1131,142,1130,137,1142,133,1327,84"/>
+<area shape="rect" id="Node000005" href="$classPlusNode.html" title="addition node" alt="" coords="1155,136,1474,238"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="1421,100,1375,138,1372,134,1417,96"/>
+<area shape="rect" id="Node000006" href="$classRandNode.html" title="Generates a random integer in the range [min, max] (inclusive), throws runtime_error if min &gt; max." alt="" coords="1498,136,1790,238"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="1540,96,1586,134,1582,138,1536,100"/>
+<area shape="rect" id="Node000007" href="$classTimesNode.html" title="multiplication node" alt="" coords="1814,136,2143,238"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="1630,86,1803,133,1815,137,1813,142,1802,139,1629,91"/>
+<area shape="rect" id="Node000008" href="$classVarNode.html" title="Looks up the variable name in the Vars map and returns its value." alt="" coords="2167,146,2430,228"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="1630,56,1877,84,2017,105,2155,133,2191,143,2189,148,2154,139,2016,111,1877,89,1629,62"/>
+<area shape="rect" id="Node000009" href="$classconstNode.html" title="constant node" alt="" coords="2454,146,2716,228"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="1630,48,1798,55,2002,70,2223,95,2335,112,2443,133,2480,143,2479,148,2442,139,2334,118,2223,100,2002,75,1798,60,1630,53"/>
+</map>

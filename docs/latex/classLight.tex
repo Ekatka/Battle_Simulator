@@ -1,0 +1,103 @@
+\doxysection{Light Class Reference}
+\hypertarget{classLight}{}\label{classLight}\index{Light@{Light}}
+
+
+Class for \doxylink{classLight}{Light} unit.  
+
+
+
+
+{\ttfamily \#include $<$Unit.\+h$>$}
+
+
+
+Inheritance diagram for Light\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=319pt]{classLight__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Light\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=319pt]{classLight__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+std\+::string \mbox{\hyperlink{classLight_a7742dbea1b40c5ee04c954abca6e6c30}{get\+Name}} () const override
+\begin{DoxyCompactList}\small\item\em Get the human readable name of the unit. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classLight_abe790e25faae6c55e8bc7dd31a2dc7d0}{get\+Position}} () const override
+\begin{DoxyCompactList}\small\item\em Get the position of the unit in the list of all units. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classLight_a7fd4186e0c9517e6dacb30c15f4ed807}{get\+Initial\+Count}} () const override
+\begin{DoxyCompactList}\small\item\em Get the initial count of the unit -\/ some units have different initial counts. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{classUnit}{Unit}}}
+\begin{DoxyCompactItemize}
+\item 
+virtual {\bfseries \texorpdfstring{$\sim$}{\string~}\+Unit} ()=default
+\begin{DoxyCompactList}\small\item\em Virtual destructor. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Additional Inherited Members}
+\doxysubsection*{Static Public Member Functions inherited from \mbox{\hyperlink{classUnit}{Unit}}}
+\begin{DoxyCompactItemize}
+\item 
+static const std\+::vector$<$ const \mbox{\hyperlink{classUnit}{Unit}} \texorpdfstring{$\ast$}{*} $>$ \& {\bfseries all\+Units} ()
+\begin{DoxyCompactList}\small\item\em Returns a vector of pointers to all unit types. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Class for \doxylink{classLight}{Light} unit. 
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classLight_a7fd4186e0c9517e6dacb30c15f4ed807}\index{Light@{Light}!getInitialCount@{getInitialCount}}
+\index{getInitialCount@{getInitialCount}!Light@{Light}}
+\doxysubsubsection{\texorpdfstring{getInitialCount()}{getInitialCount()}}
+{\footnotesize\ttfamily \label{classLight_a7fd4186e0c9517e6dacb30c15f4ed807} 
+int Light\+::get\+Initial\+Count (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Get the initial count of the unit -\/ some units have different initial counts. 
+
+
+
+Implements \mbox{\hyperlink{classUnit_a83782780559f91b6ea39d6d3251469ec}{Unit}}.
+
+\Hypertarget{classLight_a7742dbea1b40c5ee04c954abca6e6c30}\index{Light@{Light}!getName@{getName}}
+\index{getName@{getName}!Light@{Light}}
+\doxysubsubsection{\texorpdfstring{getName()}{getName()}}
+{\footnotesize\ttfamily \label{classLight_a7742dbea1b40c5ee04c954abca6e6c30} 
+std\+::string Light\+::get\+Name (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Get the human readable name of the unit. 
+
+
+
+Implements \mbox{\hyperlink{classUnit_a319c240c64414faec5f5a7197d559260}{Unit}}.
+
+\Hypertarget{classLight_abe790e25faae6c55e8bc7dd31a2dc7d0}\index{Light@{Light}!getPosition@{getPosition}}
+\index{getPosition@{getPosition}!Light@{Light}}
+\doxysubsubsection{\texorpdfstring{getPosition()}{getPosition()}}
+{\footnotesize\ttfamily \label{classLight_abe790e25faae6c55e8bc7dd31a2dc7d0} 
+int Light\+::get\+Position (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Get the position of the unit in the list of all units. 
+
+
+
+Implements \mbox{\hyperlink{classUnit_a562101ae64df3b19b3a395fdfa4a4228}{Unit}}.
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+src/Unit.\+h\item 
+src/Unit.\+cpp\end{DoxyCompactItemize}

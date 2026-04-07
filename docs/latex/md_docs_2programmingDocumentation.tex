@@ -1,0 +1,125 @@
+\chapter{Rozdělení do souborů}
+\hypertarget{md_docs_2programmingDocumentation}{}\label{md_docs_2programmingDocumentation}\index{Rozdělení do souborů@{Rozdělení do souborů}}
+\label{md_docs_2programmingDocumentation_autotoc_md6}%
+\Hypertarget{md_docs_2programmingDocumentation_autotoc_md6}%
+
+
+Program je rozdělen do následujících souborů
+\begin{DoxyItemize}
+\item {\ttfamily main.\+cpp}
+\item {\ttfamily \doxylink{GameManager_8h_source}{Game\+Manager.\+h}} a .cpp
+\item {\ttfamily \doxylink{StrategyParser_8h_source}{Strategy\+Parser.\+h}} a .cpp
+\item {\ttfamily \doxylink{Calculator_8h_source}{Calculator.\+h}} a .cpp
+\item {\ttfamily \doxylink{Evaluator_8h_source}{Evaluator.\+h}} a cpp
+\item {\ttfamily \doxylink{Config_8h_source}{Config.\+h}}
+\end{DoxyItemize}
+
+Krátký přehled jednotlivých tříd a jejich hlavních funkcí
+
+
+\begin{DoxyItemize}
+\item {\bfseries{main.\+cpp}} -\/ inicializuje spdlog a spustí hru zavoláním {\ttfamily Rungame}, metody Game\+Manager
+\item {\bfseries{Game\+Manager}}
+\begin{DoxyItemize}
+\item inicializuje herní konstanty, například délku počet herních políček
+\item zároveň obsahuje pomocné funkce na logování, více o nich níže
+\item Obsahuje následující třídy
+\begin{DoxyItemize}
+\item \doxylink{classPlayer}{Player}
+\begin{DoxyItemize}
+\item udržuje si informaci o hráči, počet zbylých jednotek a strategii
+\item odkazuje odkaz na {\ttfamily Strategy\+Parser}
+\begin{DoxyItemize}
+\item zavoláním {\ttfamily Get\+Strategy} dostane vector jednotek, které by hráč chtěl poslat
+\end{DoxyItemize}
+\item zkontroluje, zda je ten hráč má k dispozici jednotky, které chce poslat a případně je upraví ~\newline
+
+\end{DoxyItemize}
+\item \doxylink{classGameField}{Game\+Field}
+\begin{DoxyItemize}
+\item ukládá informace o jednotlivém políčku -\/ terén a překážka
+\item umí je vrátit
+\end{DoxyItemize}
+\item \doxylink{classGame}{Game}
+\begin{DoxyItemize}
+\item funkce {\ttfamily Run\+Game} zavolá {\ttfamily Start\+Game}, která vytvoří hráče a inicializuje jejich strategie
+\begin{DoxyItemize}
+\item později volá metoda {\ttfamily Play}
+\item {\ttfamily Play} zjistí strategie hráčů s pomocí {\ttfamily Find\+Winner}, ta řekne, kdo z hráčů vyhrál a upraví pozici, na které se odehrává bitva
+\item na konci {\ttfamily Run\+Game} se vyhodnotí, jestli není splněná nějaká výherní podmínka a případně vyhodnotí hru
+\end{DoxyItemize}
+\item {\ttfamily Start\+Game} také zavolá {\ttfamily generate\+Map}, která vygeneruje mapu bitev
+\end{DoxyItemize}
+\end{DoxyItemize}
+\end{DoxyItemize}
+\item {\bfseries{Strategy\+Parser}}
+\begin{DoxyItemize}
+\item obsahuje třídu {\ttfamily \doxylink{classInterpretStrategy}{Interpret\+Strategy}}
+\begin{DoxyItemize}
+\item ta si udržuje soubor, kde je uložená strategie
+\item obsahuje metodu {\ttfamily get\+Strategy}, která čte soubor po řádcích
+\begin{DoxyItemize}
+\item {\ttfamily get\+Strategy} čte jednotky po řádcích a pomocí třídy {\ttfamily \doxylink{classCalculator}{Calculator}} vyhodnoduje výrazy
+\item nakonci vrátí hráčův tah
+\end{DoxyItemize}
+\item zbylá metoda je {\ttfamily Reset}, která vrátí čtení na začátek
+\end{DoxyItemize}
+\end{DoxyItemize}
+\item {\bfseries{\doxylink{classCalculator}{Calculator}}}
+\begin{DoxyItemize}
+\item obsahuje odkaz na {\ttfamily \doxylink{classEvaluator}{Evaluator}}, který vyhodnotí hodnotu výrazu
+\item \doxylink{classCalculator}{Calculator} pomocí {\ttfamily \doxylink{classEvaluator}{Evaluator}} umí vyhodnocovat výrazy s podmínkou nebo jenom spočítat hodnotu výrazu
+\begin{DoxyItemize}
+\item výraz se nejdřív zpracuje do stromu a pak se z listů vyhodnotí
+\end{DoxyItemize}
+\end{DoxyItemize}
+\item {\bfseries{\doxylink{classEvaluator}{Evaluator}}}
+\begin{DoxyItemize}
+\item základ tvoří třídy {\ttfamily \doxylink{classAbstractNode}{Abstract\+Node}} a {\ttfamily \doxylink{classAbstractBoolNode}{Abstract\+Bool\+Node}}, obě mají funci {\ttfamily eval}, která pomocí proměnných na vstupu umí vyhodnotit hodnotu v daném vrcholu, {\ttfamily \doxylink{classAbstractNode}{Abstract\+Node}} vrací číselnou hodnotu {\ttfamily \doxylink{classAbstractBoolNode}{Abstract\+Bool\+Node}} vrací bool
+\begin{DoxyItemize}
+\item z těchto tříd jsou odvozené třídy pro jednotlivé operace, například {\ttfamily \doxylink{classPlusNode}{Plus\+Node}}, {\ttfamily \doxylink{classTimesNode}{Times\+Node}}, {\ttfamily \doxylink{classAndNode}{And\+Node}}, {\ttfamily \doxylink{classNotNode}{Not\+Node}}, ...
+\end{DoxyItemize}
+\item Dále samotná třída {\ttfamily \doxylink{classEvaluator}{Evaluator}} obsahuje metody na zparsování jednotlivých částí výrazů
+\begin{DoxyItemize}
+\item {\ttfamily parse()} spustí rekurzivní zpracování pomocí {\ttfamily Parse\+A()} -\/ zpracování aditivního výrazu, ta volá {\ttfamily Parse\+M()} -\/ multiplikativní výraz, nakonec se zavolá {\ttfamily Parse\+T()}
+\item {\ttfamily Parse\+Condition()} spouští zpracování výrazů s logickými spojkami, které nejdřív zpracuje jednotlivé spojky a později i aritmentické výrazy
+\item dále obsahuje pomocné metody pro čtení textu a jednotlivých znaků
+\end{DoxyItemize}
+\end{DoxyItemize}
+\item {\bfseries{Config}}
+\begin{DoxyItemize}
+\item v souboru jsou uloženy herní konstanty 
+\end{DoxyItemize}
+\end{DoxyItemize}\hypertarget{md_docs_2programmingDocumentation_autotoc_md7}{}\doxysection{\texorpdfstring{Použití externích knihoven}{Použití externích knihoven}}\label{md_docs_2programmingDocumentation_autotoc_md7}
+Pro logování se používá knihovna spdlog. Vytvoří soubor logs/game.\+log, kam zapisuje herní údálosti. Na začátku se do daného souboru uloží herní mapa. {\ttfamily Game\+Manager.\+cpp} obsahuje pomocné funkce na tisk, pomocí funkce {\ttfamily to\+\_\+string} se jednotky, co byly uloženy jako enum převedou na string. Dále funkce {\ttfamily join\+Vector} vypíše poslané jednotky. ~\newline
+
+
+Na začátku každého kola se vypíše současné kolo a současná pozice po vyslání jednotek se vypíšou vyslané jednotky, síla každého hráče a zda se na už na daném políčku odehrála bitva, připadně se vypíše, jestli je potřeba speciální jednotka kvůli překážce.
+
+Na konci se vypíše, kdo z hráčů vyhrál.\hypertarget{md_docs_2programmingDocumentation_autotoc_md8}{}\doxysection{\texorpdfstring{Použití návrhových vzorů}{Použití návrhových vzorů}}\label{md_docs_2programmingDocumentation_autotoc_md8}
+V souboru {\ttfamily Terrain.\+cpp} jsem použila návrhový vzor factory, aby volající funkce z {\ttfamily Game\+Manager.\+cpp} měly vymezené rozhraní pro vytváření jednotlivých terénů a překážek. ~\newline
+\hypertarget{md_docs_2programmingDocumentation_autotoc_md9}{}\doxysection{\texorpdfstring{Rozšíření}{Rozšíření}}\label{md_docs_2programmingDocumentation_autotoc_md9}
+Přidání dalšího typu jednotku/terénu/překážky by bylo potřeba upravit \doxylink{Config_8h_source}{Config.\+h}, kde se pro danou jednotku/terén/překážku přidá nový kód, číslo další v pořadí. Dále
+\begin{DoxyItemize}
+\item přídávání jednotky
+\begin{DoxyItemize}
+\item počáteční počet vojáčků dané jednotky v {\ttfamily \doxylink{Config_8h_source}{Config.\+h}}
+\item efektivita dané jednotky pro každý terén v {\ttfamily \doxylink{Config_8h_source}{Config.\+h}}
+\item přiřazení efektivity terénu a zda přejde přes překážku v {\ttfamily \doxylink{Terrain_8h_source}{Terrain.\+h}}
+\item přidání jednotky do {\ttfamily Unit.\+cpp} a {\ttfamily \doxylink{Unit_8h_source}{Unit.\+h}}
+\end{DoxyItemize}
+\item přidávání terénu
+\begin{DoxyItemize}
+\item efektivita každé jednotky v daném terénu
+\item v {\ttfamily Terrain.\+cpp} se musí zvýšit počet jednotek na aktuální v {\ttfamily terrain\+Creators} a přidat kontruktor pro daný terén
+\item vytvoření třídy pro terén v {\ttfamily Terain.\+h}
+\end{DoxyItemize}
+\item přidávání překážky
+\begin{DoxyItemize}
+\item jednotka potřebná pro její překonání
+\item v {\ttfamily Terrain.\+cpp} zvýšit počet překážek na aktuální {\ttfamily obstacle\+Creators} a přídat konstruktor pro danou překážku
+\item vytvoření třídy pro překážku v {\ttfamily \doxylink{Terrain_8h_source}{Terrain.\+h}}
+\end{DoxyItemize}
+\end{DoxyItemize}
+
+Přidání zpracování nového typu operace je podporováno odvozením od {\ttfamily \doxylink{classAbstractNode}{Abstract\+Node}} nebo {\ttfamily \doxylink{classAbstractBoolNode}{Abstract\+Bool\+Node}} a přidáním parsování této operace. 

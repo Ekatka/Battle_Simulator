@@ -1,0 +1,76 @@
+\doxysection{Var\+Node Class Reference}
+\hypertarget{classVarNode}{}\label{classVarNode}\index{VarNode@{VarNode}}
+
+
+Looks up the variable name in the Vars map and returns its value.  
+
+
+
+
+{\ttfamily \#include $<$Evaluator.\+h$>$}
+
+
+
+Inheritance diagram for Var\+Node\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=285pt]{classVarNode__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Var\+Node\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=285pt]{classVarNode__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classVarNode_a15a05f9c1263698011f19257d222e349}\label{classVarNode_a15a05f9c1263698011f19257d222e349} 
+{\bfseries Var\+Node} (const string \&name)
+\item 
+val\+\_\+t \mbox{\hyperlink{classVarNode_a86b68b81d6ad9247d9fb6017eb870cbe}{eval}} (Vars\+Map \&Vars) const override
+\begin{DoxyCompactList}\small\item\em Evaluate the node. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classVarNode_a9934bb25ebd94c7930f66f04716e4b0e}\label{classVarNode_a9934bb25ebd94c7930f66f04716e4b0e} 
+string {\bfseries var\+Name}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Looks up the variable name in the Vars map and returns its value. 
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classVarNode_a86b68b81d6ad9247d9fb6017eb870cbe}\index{VarNode@{VarNode}!eval@{eval}}
+\index{eval@{eval}!VarNode@{VarNode}}
+\doxysubsubsection{\texorpdfstring{eval()}{eval()}}
+{\footnotesize\ttfamily \label{classVarNode_a86b68b81d6ad9247d9fb6017eb870cbe} 
+val\+\_\+t Var\+Node\+::eval (\begin{DoxyParamCaption}\item[{Vars\+Map \&}]{Vars}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Evaluate the node. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em Vars} & Map of variables and their values \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Value of the node 
+\end{DoxyReturn}
+
+
+Implements \mbox{\hyperlink{classAbstractNode_a94568e13c3ad35ee7b5fb9a486cacaaa}{Abstract\+Node}}.
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+src/Evaluator.\+h\end{DoxyCompactItemize}

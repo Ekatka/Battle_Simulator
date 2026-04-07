@@ -1,0 +1,87 @@
+\doxysection{Config.\+h}
+\hypertarget{Config_8h_source}{}\label{Config_8h_source}\index{src/Config.h@{src/Config.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ CONFIG\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ CONFIG\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <unordered\_map>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <fstream>}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <sstream>}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <iostream>}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <memory>}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ <stdexcept>}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ <algorithm>}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ <cctype>}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ <cstdlib>}}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \textcolor{keyword}{using\ namespace\ }std;}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00018\ \textcolor{keyword}{namespace\ }Config\ \{}
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{comment}{//\ Global\ constants}}
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ FIELD\_LENGTH\ =\ 10;}
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ START\_POSITION\ =\ FIELD\_LENGTH\ /\ 2;}
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ NEAR\_CASTLE\_THRESHOLD\ =\ FIELD\_LENGTH\ /\ 5;}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00024\ \ \ \ \ \textcolor{comment}{//\ Unit\ position\ in\ the\ list\ }}
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ HORSE\_POSITION\ \ \ \ \ \ \ \ \ =\ 0;}
+\DoxyCodeLine{00026\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ HEAVY\_POSITION\ \ \ \ \ \ \ \ \ =\ 1;}
+\DoxyCodeLine{00027\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ LIGHT\_POSITION\ \ \ \ \ \ \ \ \ =\ 2;}
+\DoxyCodeLine{00028\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ CONSTRUCTORS\_POSITION\ \ =\ 3;}
+\DoxyCodeLine{00029\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ NORMAL\_POSITION\ \ \ \ \ \ \ \ =\ 4;}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ \ \ \ \ \textcolor{comment}{//\ Initial\ counts\ of\ units}}
+\DoxyCodeLine{00032\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ HORSE\_INITIAL\_COUNT\ \ \ \ \ \ \ \ =\ 50;}
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ HEAVY\_INITIAL\_COUNT\ \ \ \ \ \ \ \ =\ 50;}
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ LIGHT\_INITIAL\_COUNT\ \ \ \ \ \ \ \ =\ 50;}
+\DoxyCodeLine{00035\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ CONSTRUCTORS\_INITIAL\_COUNT\ =\ 50;}
+\DoxyCodeLine{00036\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ NORMAL\_INITIAL\_COUNT\ \ \ \ \ \ \ =\ 200;}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{comment}{//\ Terrain\ codes}}
+\DoxyCodeLine{00039\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ TERRAIN\_CODE\_MOUNTAINS\ =\ 0;}
+\DoxyCodeLine{00040\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ TERRAIN\_CODE\_FOREST\ \ \ \ =\ 1;}
+\DoxyCodeLine{00041\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ TERRAIN\_CODE\_SWAMP\ \ \ \ \ =\ 2;}
+\DoxyCodeLine{00042\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ TERRAIN\_CODE\_PLAIN\ \ \ \ \ =\ 3;}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00044\ \ \ \ \ \textcolor{comment}{//\ Obstacle\ codes\ }}
+\DoxyCodeLine{00045\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ OBSTACLE\_CODE\_RIVER\ =\ 0;}
+\DoxyCodeLine{00046\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ OBSTACLE\_CODE\_CLIFF\ =\ 1;}
+\DoxyCodeLine{00047\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ OBSTACLE\_CODE\_NONE\ \ =\ 2;}
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00049\ \ \ \ \ \textcolor{comment}{//\ Obstacle\ generation\ }}
+\DoxyCodeLine{00050\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ OBSTACLE\_NONE\_PROBABILITY\ =\ 3.0\ /\ 4.0;}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00052\ \ \ \ \ \textcolor{comment}{//\ Effectiveness\ coefficients\ for\ terrains}}
+\DoxyCodeLine{00053\ \ \ \ \ \textcolor{comment}{//\ Plain}}
+\DoxyCodeLine{00054\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ PLAIN\_LIGHT\_EFFECTIVENESS\ \ \ \ \ \ \ \ \ =\ 1.0;}
+\DoxyCodeLine{00055\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ PLAIN\_NORMAL\_EFFECTIVENESS\ \ \ \ \ \ \ \ =\ 1.0;}
+\DoxyCodeLine{00056\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ PLAIN\_HEAVY\_EFFECTIVENESS\ \ \ \ \ \ \ \ \ =\ 2.0;}
+\DoxyCodeLine{00057\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ PLAIN\_CONSTRUCTORS\_EFFECTIVENESS\ \ =\ 1.0;}
+\DoxyCodeLine{00058\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ PLAIN\_HORSE\_EFFECTIVENESS\ \ \ \ \ \ \ \ \ =\ 2.5;}
+\DoxyCodeLine{00059\ }
+\DoxyCodeLine{00060\ \ \ \ \ \textcolor{comment}{//\ Forest}}
+\DoxyCodeLine{00061\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ FOREST\_LIGHT\_EFFECTIVENESS\ \ \ \ \ \ \ \ =\ 1.25;}
+\DoxyCodeLine{00062\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ FOREST\_NORMAL\_EFFECTIVENESS\ \ \ \ \ \ \ =\ 1.0;}
+\DoxyCodeLine{00063\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ FOREST\_HEAVY\_EFFECTIVENESS\ \ \ \ \ \ \ \ =\ 0.75;}
+\DoxyCodeLine{00064\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ FOREST\_CONSTRUCTORS\_EFFECTIVENESS\ =\ 0.5;}
+\DoxyCodeLine{00065\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ FOREST\_HORSE\_EFFECTIVENESS\ \ \ \ \ \ \ \ =\ 0.5;}
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00067\ \ \ \ \ \textcolor{comment}{//\ Mountains}}
+\DoxyCodeLine{00068\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ MOUNTAINS\_LIGHT\_EFFECTIVENESS\ \ \ \ \ \ \ \ =\ 1.5;}
+\DoxyCodeLine{00069\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ MOUNTAINS\_NORMAL\_EFFECTIVENESS\ \ \ \ \ \ \ =\ 1.0;}
+\DoxyCodeLine{00070\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ MOUNTAINS\_HEAVY\_EFFECTIVENESS\ \ \ \ \ \ \ \ =\ 0.5;}
+\DoxyCodeLine{00071\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ MOUNTAINS\_CONSTRUCTORS\_EFFECTIVENESS\ =\ 0.75;}
+\DoxyCodeLine{00072\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ MOUNTAINS\_HORSE\_EFFECTIVENESS\ \ \ \ \ \ \ \ =\ 0.25;}
+\DoxyCodeLine{00073\ }
+\DoxyCodeLine{00074\ \ \ \ \ \textcolor{comment}{//\ Swamp}}
+\DoxyCodeLine{00075\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ SWAMP\_LIGHT\_EFFECTIVENESS\ \ \ \ \ \ \ \ =\ 1.2;}
+\DoxyCodeLine{00076\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ SWAMP\_NORMAL\_EFFECTIVENESS\ \ \ \ \ \ \ =\ 1.0;}
+\DoxyCodeLine{00077\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ SWAMP\_HEAVY\_EFFECTIVENESS\ \ \ \ \ \ \ \ =\ 0.6;}
+\DoxyCodeLine{00078\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ SWAMP\_CONSTRUCTORS\_EFFECTIVENESS\ =\ 0.3;}
+\DoxyCodeLine{00079\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ SWAMP\_HORSE\_EFFECTIVENESS\ \ \ \ \ \ \ \ =\ 0.3;}
+\DoxyCodeLine{00080\ \}}
+\DoxyCodeLine{00081\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

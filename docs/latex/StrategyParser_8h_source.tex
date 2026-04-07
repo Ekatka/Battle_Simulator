@@ -1,0 +1,77 @@
+\doxysection{Strategy\+Parser.\+h}
+\hypertarget{StrategyParser_8h_source}{}\label{StrategyParser_8h_source}\index{src/StrategyParser.h@{src/StrategyParser.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ STRATEGYPARSER\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ STRATEGYPARSER\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <fstream>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ "{}Terrain.h"{}}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <unordered\_map>}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ "{}Calculator.h"{}}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ "{}StrategyContext.h"{}}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ "{}Unit.h"{}}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{keyword}{using\ namespace\ }std;}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \textcolor{comment}{//\ class\ Interpret\ strategy\ -\/-\/\ parses\ the\ strategy\ and\ returns\ the\ units\ to\ send}}
+\DoxyCodeLine{00018\ \textcolor{comment}{//\ This\ class\ reads\ and\ validates\ the\ strategy\ file\ according\ to\ the\ syntax.\ It\ supports}}
+\DoxyCodeLine{00026\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classInterpretStrategy_a63a66708f751acff1f4bc8bae0ecae61}{InterpretStrategy}}\ \{}
+\DoxyCodeLine{00027\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00029\ \ \ \ \ fstream\ \mbox{\hyperlink{classInterpretStrategy_a6e85f2a52023475ec510568c8fbfbc51}{file}};}
+\DoxyCodeLine{00031\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classInterpretStrategy_a06d47e01de8385ecf9f4b7d1b12001e9}{NumOfUnits}};}
+\DoxyCodeLine{00033\ \ \ \ \ unordered\_map<const\ Unit*,\ int>\ \mbox{\hyperlink{classInterpretStrategy_af697955ea86a68af372df1cead856686}{UnitToPosition}};}
+\DoxyCodeLine{00034\ \ \ \ \ unordered\_map<string,\ const\ Unit*>\ NameToUnit;}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00037\ \ \ \ \ \mbox{\hyperlink{structStrategyContext}{StrategyContext}}\ \mbox{\hyperlink{classInterpretStrategy_a527b364c718ef0d53e41f70234c4dde3}{context}};}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00040\ \ \ \ \ unordered\_map<string,\ int>\ \mbox{\hyperlink{classInterpretStrategy_a0a5aba4c7a043c4827b3d46210d9543c}{Vars}};}
+\DoxyCodeLine{00042\ \ \ \ \ vector<int>\ \mbox{\hyperlink{classInterpretStrategy_a81cc5774379a9be3813331d5e79661e0}{UnitsToSend}};}
+\DoxyCodeLine{00044\ \ \ \ \ \mbox{\hyperlink{classCalculator}{Calculator}}\ \mbox{\hyperlink{classInterpretStrategy_af25ef586020f3d38f441007a2257f94f}{calculator}};}
+\DoxyCodeLine{00045\ }
+\DoxyCodeLine{00046\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00052\ \ \ \ \ \textcolor{keyword}{class\ }IfBlock\ \{}
+\DoxyCodeLine{00053\ \ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00054\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ isActive;}
+\DoxyCodeLine{00055\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ hasExecutedBranch;}
+\DoxyCodeLine{00056\ \ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00057\ \ \ \ \ \ \ \ \ IfBlock(\textcolor{keywordtype}{bool}\ active,\ \textcolor{keywordtype}{bool}\ executed)}
+\DoxyCodeLine{00058\ \ \ \ \ \ \ \ \ \ \ \ \ :\ isActive(active),\ hasExecutedBranch(executed)\ \{\}}
+\DoxyCodeLine{00059\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ getIsActive()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ isActive;\ \}}
+\DoxyCodeLine{00060\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ setIsActive(\textcolor{keywordtype}{bool}\ value)\ \{\ isActive\ =\ value;\ \}}
+\DoxyCodeLine{00061\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ getHasExecutedBranch()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ hasExecutedBranch;\ \}}
+\DoxyCodeLine{00062\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ setHasExecutedBranch(\textcolor{keywordtype}{bool}\ value)\ \{\ hasExecutedBranch\ =\ value;\ \}}
+\DoxyCodeLine{00063\ \ \ \ \ \};}
+\DoxyCodeLine{00066\ \ \ \ \ \mbox{\hyperlink{classInterpretStrategy_a63a66708f751acff1f4bc8bae0ecae61}{InterpretStrategy}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ filename);}
+\DoxyCodeLine{00068\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classInterpretStrategy_a457bf229680e30aad1cc8bbc7688af04}{Reset}}();}
+\DoxyCodeLine{00076\ \ \ \ \ vector<int>\ \mbox{\hyperlink{classInterpretStrategy_af24d6fe7dc75c1cb04a264ec243db6c6}{getStrategy}}(\textcolor{keywordtype}{int}\ position,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{classTerrain}{Terrain}}\&\ terrain,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{classObstacle}{Obstacle}}\&\ obstacle,\ \textcolor{keywordtype}{bool}\ lastWin,\ \textcolor{keyword}{const}\ vector<int>\&\ unitsAlive);}
+\DoxyCodeLine{00077\ }
+\DoxyCodeLine{00078\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00079\ \ \ \ \ \textcolor{comment}{//\ decomposition\ of\ strategy\ parsing\ \ \ \ }}
+\DoxyCodeLine{00081\ \ \ \ \ \textcolor{comment}{//\ following\ functions\ check\ the\ line\ for\ the\ corresponding\ syntax}}
+\DoxyCodeLine{00084\ \ \ \ \ \textcolor{keywordtype}{string}\ \mbox{\hyperlink{classInterpretStrategy_a47f69ac0a062a4a405f84884ff04b5ae}{preprocessLine}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ line);}
+\DoxyCodeLine{00085\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classInterpretStrategy_a190b1446fee8e140ea5841976e6e70dc}{isAssignment}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ line)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00086\ \ \ \ \ \textcolor{keywordtype}{bool}\ isIf(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ line)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00087\ \ \ \ \ \textcolor{keywordtype}{bool}\ isElseIf(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ line)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00088\ \ \ \ \ \textcolor{keywordtype}{bool}\ isElse(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ line)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00089\ \ \ \ \ \textcolor{keywordtype}{bool}\ isEndIf(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ line)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00093\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classInterpretStrategy_a834cac36ee0b4f0597d3de821792cd9c}{handleAssignment}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ line);}
+\DoxyCodeLine{00094\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classInterpretStrategy_aca1c971a417e9c8939dee4b54edc783c}{handleIf}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ line,\ vector<IfBlock>\&\ conditionStack,\ \textcolor{keywordtype}{bool}\&\ isActive);}
+\DoxyCodeLine{00095\ \ \ \ \ \textcolor{keywordtype}{void}\ handleElseIf(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ line,\ vector<IfBlock>\&\ conditionStack,\ \textcolor{keywordtype}{bool}\&\ isActive);}
+\DoxyCodeLine{00096\ \ \ \ \ \textcolor{keywordtype}{void}\ handleElse(vector<IfBlock>\&\ conditionStack,\ \textcolor{keywordtype}{bool}\&\ isActive);}
+\DoxyCodeLine{00097\ \ \ \ \ \textcolor{keywordtype}{void}\ handleEndIf(vector<IfBlock>\&\ conditionStack,\ \textcolor{keywordtype}{bool}\&\ isActive);}
+\DoxyCodeLine{00098\ \ \ \ \ }
+\DoxyCodeLine{00099\ \ \ \ \ \textcolor{comment}{//\ decomposition\ of\ getStrategy}}
+\DoxyCodeLine{00101\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classInterpretStrategy_a5d00d999e08ec49280ca5ef157733565}{initializeStrategyState}}();}
+\DoxyCodeLine{00108\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classInterpretStrategy_a270c45b68e4cd2c6cafb526bb39ddbae}{setContext}}(\textcolor{keywordtype}{int}\ position,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{classTerrain}{Terrain}}\&\ terrain,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{classObstacle}{Obstacle}}\&\ obstacle,\ \textcolor{keywordtype}{bool}\ lastWin,\ \textcolor{keyword}{const}\ vector<int>\&\ unitsAlive);}
+\DoxyCodeLine{00110\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classInterpretStrategy_aacfbf1bc66d1eab9f6654d938237c991}{processStrategyFile}}(\textcolor{keywordtype}{bool}\&\ isActive,\ vector<IfBlock>\&\ conditionStack);}
+\DoxyCodeLine{00111\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classInterpretStrategy_add5869ea5eca9df6073355b8c23952b2}{processLine}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ line,\ \textcolor{keywordtype}{bool}\&\ isActive,\ vector<IfBlock>\&\ conditionStack);}
+\DoxyCodeLine{00112\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classInterpretStrategy_a16ded6f6c47d187bd11ffebf6fecc803}{validateConditionStack}}(\textcolor{keyword}{const}\ vector<IfBlock>\&\ conditionStack)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00113\ \};}
+\DoxyCodeLine{00114\ }
+\DoxyCodeLine{00115\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ STRATEGYPARSER\_H}}
+
+\end{DoxyCode}

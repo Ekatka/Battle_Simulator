@@ -1,0 +1,96 @@
+\doxysection{Game\+Field Class Reference}
+\hypertarget{classGameField}{}\label{classGameField}\index{GameField@{GameField}}
+
+
+\doxylink{classGameField}{Game\+Field} class, holds terrain and obstacle on the field.  
+
+
+
+
+{\ttfamily \#include $<$Game\+Manager.\+h$>$}
+
+
+
+Collaboration diagram for Game\+Field\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=322pt]{classGameField__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classGameField_a893c1b44b776cdc82f7eee298b288162}{Game\+Field}} (unique\+\_\+ptr$<$ \mbox{\hyperlink{classTerrain}{Terrain}} $>$ terrain, unique\+\_\+ptr$<$ \mbox{\hyperlink{classObstacle}{Obstacle}} $>$ obstacle)
+\begin{DoxyCompactList}\small\item\em Constructor for \doxylink{classGameField}{Game\+Field} class. \end{DoxyCompactList}\item 
+const \mbox{\hyperlink{classTerrain}{Terrain}} \& \mbox{\hyperlink{classGameField_a6bb926dc675974d5e560d34ac2dcb562}{get\+Terrain}} () const
+\begin{DoxyCompactList}\small\item\em Get the terrain of this field. \end{DoxyCompactList}\item 
+const \mbox{\hyperlink{classObstacle}{Obstacle}} \& \mbox{\hyperlink{classGameField_a404afe09ba494570f16e92a5e7f29d96}{get\+Obstacle}} () const
+\begin{DoxyCompactList}\small\item\em Get the obstacle of this field. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classGameField_a0387c6d9dce95bf8ebeb3632bebc0278}\label{classGameField_a0387c6d9dce95bf8ebeb3632bebc0278} 
+unique\+\_\+ptr$<$ \mbox{\hyperlink{classTerrain}{Terrain}} $>$ {\bfseries terrain}
+\item 
+\Hypertarget{classGameField_a9671a489f167a8eb6b67ec210d886c7b}\label{classGameField_a9671a489f167a8eb6b67ec210d886c7b} 
+unique\+\_\+ptr$<$ \mbox{\hyperlink{classObstacle}{Obstacle}} $>$ {\bfseries obstacle}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\doxylink{classGameField}{Game\+Field} class, holds terrain and obstacle on the field. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classGameField_a893c1b44b776cdc82f7eee298b288162}\index{GameField@{GameField}!GameField@{GameField}}
+\index{GameField@{GameField}!GameField@{GameField}}
+\doxysubsubsection{\texorpdfstring{GameField()}{GameField()}}
+{\footnotesize\ttfamily \label{classGameField_a893c1b44b776cdc82f7eee298b288162} 
+Game\+Field\+::\+Game\+Field (\begin{DoxyParamCaption}\item[{unique\+\_\+ptr$<$ \mbox{\hyperlink{classTerrain}{Terrain}} $>$}]{terrain}{, }\item[{unique\+\_\+ptr$<$ \mbox{\hyperlink{classObstacle}{Obstacle}} $>$}]{obstacle}{}\end{DoxyParamCaption})}
+
+
+
+Constructor for \doxylink{classGameField}{Game\+Field} class. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em terrain} & Pointer to \doxylink{classTerrain}{Terrain} object \\
+\hline
+{\em obstacle} & Pointer to \doxylink{classObstacle}{Obstacle} object \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classGameField_a404afe09ba494570f16e92a5e7f29d96}\index{GameField@{GameField}!getObstacle@{getObstacle}}
+\index{getObstacle@{getObstacle}!GameField@{GameField}}
+\doxysubsubsection{\texorpdfstring{getObstacle()}{getObstacle()}}
+{\footnotesize\ttfamily \label{classGameField_a404afe09ba494570f16e92a5e7f29d96} 
+const \mbox{\hyperlink{classObstacle}{Obstacle}} \& Game\+Field\+::get\+Obstacle (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Get the obstacle of this field. 
+
+\begin{DoxyReturn}{Returns}
+Reference to the obstacle object 
+\end{DoxyReturn}
+\Hypertarget{classGameField_a6bb926dc675974d5e560d34ac2dcb562}\index{GameField@{GameField}!getTerrain@{getTerrain}}
+\index{getTerrain@{getTerrain}!GameField@{GameField}}
+\doxysubsubsection{\texorpdfstring{getTerrain()}{getTerrain()}}
+{\footnotesize\ttfamily \label{classGameField_a6bb926dc675974d5e560d34ac2dcb562} 
+const \mbox{\hyperlink{classTerrain}{Terrain}} \& Game\+Field\+::get\+Terrain (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Get the terrain of this field. 
+
+\begin{DoxyReturn}{Returns}
+Reference to the terrain object 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+src/Game\+Manager.\+h\item 
+src/Game\+Manager.\+cpp\end{DoxyCompactItemize}

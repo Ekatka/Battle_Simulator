@@ -1,0 +1,79 @@
+\doxysection{Function\+Node Class Reference}
+\hypertarget{classFunctionNode}{}\label{classFunctionNode}\index{FunctionNode@{FunctionNode}}
+
+
+function node, either returns a value that is in the Vars or returns the number of units alive  
+
+
+
+
+{\ttfamily \#include $<$Evaluator.\+h$>$}
+
+
+
+Inheritance diagram for Function\+Node\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classFunctionNode__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Function\+Node\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classFunctionNode__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classFunctionNode_ab05e973939bf0ad7c79e22f9a2499c5b}\label{classFunctionNode_ab05e973939bf0ad7c79e22f9a2499c5b} 
+{\bfseries Function\+Node} (const string \&name, const vector$<$ int $>$ \&units\+Alive\+\_\+)
+\item 
+val\+\_\+t \mbox{\hyperlink{classFunctionNode_ad48648a082e7094f37562865e9033245}{eval}} (Vars\+Map \&Vars) const override
+\begin{DoxyCompactList}\small\item\em Evaluate the node. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classFunctionNode_ae4289f6c4a41fbba654bdb6351ea4208}\label{classFunctionNode_ae4289f6c4a41fbba654bdb6351ea4208} 
+string {\bfseries function\+Name}
+\item 
+\Hypertarget{classFunctionNode_aa2bcdf1b9197e18c97a12236587759ba}\label{classFunctionNode_aa2bcdf1b9197e18c97a12236587759ba} 
+const vector$<$ int $>$ \& {\bfseries units\+Alive}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+function node, either returns a value that is in the Vars or returns the number of units alive 
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classFunctionNode_ad48648a082e7094f37562865e9033245}\index{FunctionNode@{FunctionNode}!eval@{eval}}
+\index{eval@{eval}!FunctionNode@{FunctionNode}}
+\doxysubsubsection{\texorpdfstring{eval()}{eval()}}
+{\footnotesize\ttfamily \label{classFunctionNode_ad48648a082e7094f37562865e9033245} 
+val\+\_\+t Function\+Node\+::eval (\begin{DoxyParamCaption}\item[{Vars\+Map \&}]{Vars}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Evaluate the node. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em Vars} & Map of variables and their values \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Value of the node 
+\end{DoxyReturn}
+
+
+Implements \mbox{\hyperlink{classAbstractNode_a94568e13c3ad35ee7b5fb9a486cacaaa}{Abstract\+Node}}.
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+src/Evaluator.\+h\end{DoxyCompactItemize}

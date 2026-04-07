@@ -1,0 +1,95 @@
+\doxysection{Forest Class Reference}
+\hypertarget{classForest}{}\label{classForest}\index{Forest@{Forest}}
+
+
+Class for \doxylink{classForest}{Forest} terrain.  
+
+
+
+
+{\ttfamily \#include $<$Terrain.\+h$>$}
+
+
+
+Inheritance diagram for Forest\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classForest__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Forest\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classForest__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+string \mbox{\hyperlink{classForest_abe9982aba4d006cd7b5d9cafcdec4e32}{get\+Name}} () const override
+\item 
+double \mbox{\hyperlink{classForest_a94d6e2fede74d3626933abde5b74a52b}{get\+Effectiveness}} (const \mbox{\hyperlink{classUnit}{Unit}} \&unit) const override
+\begin{DoxyCompactList}\small\item\em Get the effectiveness of the terrain for a given unit. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classForest_a9f943ae2a45fcdefeaa0a7d488861b0a}{get\+Code}} () const override
+\begin{DoxyCompactList}\small\item\em Get the code of the terrain. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Additional Inherited Members}
+\doxysubsection*{Static Public Member Functions inherited from \mbox{\hyperlink{classTerrain}{Terrain}}}
+\begin{DoxyCompactItemize}
+\item 
+static int {\bfseries num\+Of\+Terrains} ()
+\begin{DoxyCompactList}\small\item\em Returns the number of terrain types. \end{DoxyCompactList}\item 
+static unique\+\_\+ptr$<$ \mbox{\hyperlink{classTerrain}{Terrain}} $>$ \mbox{\hyperlink{classTerrain_a46719ff5063262a316fe2bd7ce16a02f}{create\+Terrain\+By\+Index}} (int index)
+\begin{DoxyCompactList}\small\item\em Creates a terrain object based on the given index, called by \doxylink{classGame_a5601341b2df25e4a1c7bda8dcadb4c2b}{Game\+::generate\+Game\+Field}. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Class for \doxylink{classForest}{Forest} terrain. 
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classForest_a9f943ae2a45fcdefeaa0a7d488861b0a}\index{Forest@{Forest}!getCode@{getCode}}
+\index{getCode@{getCode}!Forest@{Forest}}
+\doxysubsubsection{\texorpdfstring{getCode()}{getCode()}}
+{\footnotesize\ttfamily \label{classForest_a9f943ae2a45fcdefeaa0a7d488861b0a} 
+int Forest\+::get\+Code (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Get the code of the terrain. 
+
+
+
+Implements \mbox{\hyperlink{classTerrain_a8dc7ff9498acc42cf36662c0d05dabe7}{Terrain}}.
+
+\Hypertarget{classForest_a94d6e2fede74d3626933abde5b74a52b}\index{Forest@{Forest}!getEffectiveness@{getEffectiveness}}
+\index{getEffectiveness@{getEffectiveness}!Forest@{Forest}}
+\doxysubsubsection{\texorpdfstring{getEffectiveness()}{getEffectiveness()}}
+{\footnotesize\ttfamily \label{classForest_a94d6e2fede74d3626933abde5b74a52b} 
+double Forest\+::get\+Effectiveness (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classUnit}{Unit}} \&}]{unit}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Get the effectiveness of the terrain for a given unit. 
+
+
+
+Implements \mbox{\hyperlink{classTerrain_a977ec8bb09f92f92297a00a650c55349}{Terrain}}.
+
+\Hypertarget{classForest_abe9982aba4d006cd7b5d9cafcdec4e32}\index{Forest@{Forest}!getName@{getName}}
+\index{getName@{getName}!Forest@{Forest}}
+\doxysubsubsection{\texorpdfstring{getName()}{getName()}}
+{\footnotesize\ttfamily \label{classForest_abe9982aba4d006cd7b5d9cafcdec4e32} 
+string Forest\+::get\+Name (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classTerrain}{Terrain}}.
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+src/Terrain.\+h\end{DoxyCompactItemize}

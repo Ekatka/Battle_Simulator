@@ -1,0 +1,119 @@
+\doxysection{Terrain.\+h}
+\hypertarget{Terrain_8h_source}{}\label{Terrain_8h_source}\index{src/Terrain.h@{src/Terrain.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ TERRAIN\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ TERRAIN\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ "{}Unit.h"{}}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ "{}Config.h"{}}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <memory>}}
+\DoxyCodeLine{00009\ \textcolor{keyword}{using\ namespace\ }std;}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00019\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classTerrain}{Terrain}}\ \{}
+\DoxyCodeLine{00020\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{classTerrain}{\string~Terrain}}()\ =\ \textcolor{keywordflow}{default};\ \ \ }
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{string}\ getName()\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00024\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classTerrain_a977ec8bb09f92f92297a00a650c55349}{getEffectiveness}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classUnit}{Unit}}\&\ unit)\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00026\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classTerrain_a8dc7ff9498acc42cf36662c0d05dabe7}{getCode}}()\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00027\ \ \ \ \ }
+\DoxyCodeLine{00028\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classTerrain_a0256aad4149859a617139ff8aace4039}{numOfTerrains}}();}
+\DoxyCodeLine{00029\ \ \ \ \ \textcolor{keyword}{static}\ unique\_ptr<Terrain>\ \mbox{\hyperlink{classTerrain_a46719ff5063262a316fe2bd7ce16a02f}{createTerrainByIndex}}(\textcolor{keywordtype}{int}\ index);}
+\DoxyCodeLine{00030\ \};}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00033\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classPlain}{Plain}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classTerrain}{Terrain}}\ \{}
+\DoxyCodeLine{00034\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00035\ \ \ \ \ \textcolor{keywordtype}{string}\ getName()\textcolor{keyword}{\ const\ override\ }\{\ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}Plain"{}};\ \}}
+\DoxyCodeLine{00036\ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classPlain_a595e9b3a516e46e27471d03ad7cea554}{getEffectiveness}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classUnit}{Unit}}\&\ unit)\textcolor{keyword}{\ const\ override\ }\{}
+\DoxyCodeLine{00037\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (unit.\mbox{\hyperlink{classUnit_a319c240c64414faec5f5a7197d559260}{getName}}()\ ==\ \textcolor{stringliteral}{"{}Light"{}})\ \textcolor{keywordflow}{return}\ Config::PLAIN\_LIGHT\_EFFECTIVENESS;}
+\DoxyCodeLine{00038\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (unit.\mbox{\hyperlink{classUnit_a319c240c64414faec5f5a7197d559260}{getName}}()\ ==\ \textcolor{stringliteral}{"{}Normal"{}})\ \textcolor{keywordflow}{return}\ Config::PLAIN\_NORMAL\_EFFECTIVENESS;}
+\DoxyCodeLine{00039\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (unit.\mbox{\hyperlink{classUnit_a319c240c64414faec5f5a7197d559260}{getName}}()\ ==\ \textcolor{stringliteral}{"{}Heavy"{}})\ \textcolor{keywordflow}{return}\ Config::PLAIN\_HEAVY\_EFFECTIVENESS;}
+\DoxyCodeLine{00040\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (unit.\mbox{\hyperlink{classUnit_a319c240c64414faec5f5a7197d559260}{getName}}()\ ==\ \textcolor{stringliteral}{"{}Constructors"{}})\ \textcolor{keywordflow}{return}\ Config::PLAIN\_CONSTRUCTORS\_EFFECTIVENESS;}
+\DoxyCodeLine{00041\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (unit.\mbox{\hyperlink{classUnit_a319c240c64414faec5f5a7197d559260}{getName}}()\ ==\ \textcolor{stringliteral}{"{}Horse"{}})\ \textcolor{keywordflow}{return}\ Config::PLAIN\_HORSE\_EFFECTIVENESS;}
+\DoxyCodeLine{00042\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ 0.0;}
+\DoxyCodeLine{00043\ \ \ \ \ \}}
+\DoxyCodeLine{00044\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classPlain_a7b4a337bead11c3ebf5ce5b8d72d13b2}{getCode}}()\textcolor{keyword}{\ const\ override\ }\{\ \textcolor{keywordflow}{return}\ Config::TERRAIN\_CODE\_PLAIN;\ \}}
+\DoxyCodeLine{00045\ \};}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00048\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classForest}{Forest}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classTerrain}{Terrain}}\ \{}
+\DoxyCodeLine{00049\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00050\ \ \ \ \ \textcolor{keywordtype}{string}\ getName()\textcolor{keyword}{\ const\ override\ }\{\ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}Forest"{}};\ \}}
+\DoxyCodeLine{00051\ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classForest_a94d6e2fede74d3626933abde5b74a52b}{getEffectiveness}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classUnit}{Unit}}\&\ unit)\textcolor{keyword}{\ const\ override\ }\{}
+\DoxyCodeLine{00052\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (unit.\mbox{\hyperlink{classUnit_a319c240c64414faec5f5a7197d559260}{getName}}()\ ==\ \textcolor{stringliteral}{"{}Light"{}})\ \textcolor{keywordflow}{return}\ Config::FOREST\_LIGHT\_EFFECTIVENESS;}
+\DoxyCodeLine{00053\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (unit.\mbox{\hyperlink{classUnit_a319c240c64414faec5f5a7197d559260}{getName}}()\ ==\ \textcolor{stringliteral}{"{}Normal"{}})\ \textcolor{keywordflow}{return}\ Config::FOREST\_NORMAL\_EFFECTIVENESS;}
+\DoxyCodeLine{00054\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (unit.\mbox{\hyperlink{classUnit_a319c240c64414faec5f5a7197d559260}{getName}}()\ ==\ \textcolor{stringliteral}{"{}Heavy"{}})\ \textcolor{keywordflow}{return}\ Config::FOREST\_HEAVY\_EFFECTIVENESS;}
+\DoxyCodeLine{00055\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (unit.\mbox{\hyperlink{classUnit_a319c240c64414faec5f5a7197d559260}{getName}}()\ ==\ \textcolor{stringliteral}{"{}Constructors"{}})\ \textcolor{keywordflow}{return}\ Config::FOREST\_CONSTRUCTORS\_EFFECTIVENESS;}
+\DoxyCodeLine{00056\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (unit.\mbox{\hyperlink{classUnit_a319c240c64414faec5f5a7197d559260}{getName}}()\ ==\ \textcolor{stringliteral}{"{}Horse"{}})\ \textcolor{keywordflow}{return}\ Config::FOREST\_HORSE\_EFFECTIVENESS;}
+\DoxyCodeLine{00057\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ 0.0;}
+\DoxyCodeLine{00058\ \ \ \ \ \}}
+\DoxyCodeLine{00059\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classForest_a9f943ae2a45fcdefeaa0a7d488861b0a}{getCode}}()\textcolor{keyword}{\ const\ override\ }\{\ \textcolor{keywordflow}{return}\ Config::TERRAIN\_CODE\_FOREST;\ \}}
+\DoxyCodeLine{00060\ \};}
+\DoxyCodeLine{00061\ }
+\DoxyCodeLine{00063\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classMountains}{Mountains}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classTerrain}{Terrain}}\ \{}
+\DoxyCodeLine{00064\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00065\ \ \ \ \ \textcolor{keywordtype}{string}\ getName()\textcolor{keyword}{\ const\ override\ }\{\ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}Mountains"{}};\ \}}
+\DoxyCodeLine{00066\ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classMountains_a23d30baa56d6eff7948e61ffdb08c214}{getEffectiveness}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classUnit}{Unit}}\&\ unit)\textcolor{keyword}{\ const\ override\ }\{}
+\DoxyCodeLine{00067\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (unit.\mbox{\hyperlink{classUnit_a319c240c64414faec5f5a7197d559260}{getName}}()\ ==\ \textcolor{stringliteral}{"{}Light"{}})\ \textcolor{keywordflow}{return}\ Config::MOUNTAINS\_LIGHT\_EFFECTIVENESS;}
+\DoxyCodeLine{00068\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (unit.\mbox{\hyperlink{classUnit_a319c240c64414faec5f5a7197d559260}{getName}}()\ ==\ \textcolor{stringliteral}{"{}Normal"{}})\ \textcolor{keywordflow}{return}\ Config::MOUNTAINS\_NORMAL\_EFFECTIVENESS;}
+\DoxyCodeLine{00069\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (unit.\mbox{\hyperlink{classUnit_a319c240c64414faec5f5a7197d559260}{getName}}()\ ==\ \textcolor{stringliteral}{"{}Heavy"{}})\ \textcolor{keywordflow}{return}\ Config::MOUNTAINS\_HEAVY\_EFFECTIVENESS;}
+\DoxyCodeLine{00070\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (unit.\mbox{\hyperlink{classUnit_a319c240c64414faec5f5a7197d559260}{getName}}()\ ==\ \textcolor{stringliteral}{"{}Constructors"{}})\ \textcolor{keywordflow}{return}\ Config::MOUNTAINS\_CONSTRUCTORS\_EFFECTIVENESS;}
+\DoxyCodeLine{00071\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (unit.\mbox{\hyperlink{classUnit_a319c240c64414faec5f5a7197d559260}{getName}}()\ ==\ \textcolor{stringliteral}{"{}Horse"{}})\ \textcolor{keywordflow}{return}\ Config::MOUNTAINS\_HORSE\_EFFECTIVENESS;}
+\DoxyCodeLine{00072\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ 0.0;}
+\DoxyCodeLine{00073\ \ \ \ \ \}}
+\DoxyCodeLine{00074\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classMountains_a039df1d239be90fd71ae7c4be5b1f073}{getCode}}()\textcolor{keyword}{\ const\ override\ }\{\ \textcolor{keywordflow}{return}\ Config::TERRAIN\_CODE\_MOUNTAINS;\ \}}
+\DoxyCodeLine{00075\ \};}
+\DoxyCodeLine{00076\ }
+\DoxyCodeLine{00078\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classSwamp}{Swamp}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classTerrain}{Terrain}}\ \{}
+\DoxyCodeLine{00079\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00080\ \ \ \ \ \textcolor{keywordtype}{string}\ getName()\textcolor{keyword}{\ const\ override\ }\{\ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}Swamp"{}};\ \}}
+\DoxyCodeLine{00081\ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classSwamp_a5d2d93b5e372bcf824e06f52d9493e66}{getEffectiveness}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classUnit}{Unit}}\&\ unit)\textcolor{keyword}{\ const\ override\ }\{}
+\DoxyCodeLine{00082\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (unit.\mbox{\hyperlink{classUnit_a319c240c64414faec5f5a7197d559260}{getName}}()\ ==\ \textcolor{stringliteral}{"{}Light"{}})\ \textcolor{keywordflow}{return}\ Config::SWAMP\_LIGHT\_EFFECTIVENESS;}
+\DoxyCodeLine{00083\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (unit.\mbox{\hyperlink{classUnit_a319c240c64414faec5f5a7197d559260}{getName}}()\ ==\ \textcolor{stringliteral}{"{}Normal"{}})\ \textcolor{keywordflow}{return}\ Config::SWAMP\_NORMAL\_EFFECTIVENESS;}
+\DoxyCodeLine{00084\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (unit.\mbox{\hyperlink{classUnit_a319c240c64414faec5f5a7197d559260}{getName}}()\ ==\ \textcolor{stringliteral}{"{}Heavy"{}})\ \textcolor{keywordflow}{return}\ Config::SWAMP\_HEAVY\_EFFECTIVENESS;}
+\DoxyCodeLine{00085\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (unit.\mbox{\hyperlink{classUnit_a319c240c64414faec5f5a7197d559260}{getName}}()\ ==\ \textcolor{stringliteral}{"{}Constructors"{}})\ \textcolor{keywordflow}{return}\ Config::SWAMP\_CONSTRUCTORS\_EFFECTIVENESS;}
+\DoxyCodeLine{00086\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (unit.\mbox{\hyperlink{classUnit_a319c240c64414faec5f5a7197d559260}{getName}}()\ ==\ \textcolor{stringliteral}{"{}Horse"{}})\ \textcolor{keywordflow}{return}\ Config::SWAMP\_HORSE\_EFFECTIVENESS;}
+\DoxyCodeLine{00087\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ 0.0;}
+\DoxyCodeLine{00088\ \ \ \ \ \}}
+\DoxyCodeLine{00089\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classSwamp_ad11f3d18ef2689ced3fbe3d90a65c6fa}{getCode}}()\textcolor{keyword}{\ const\ override\ }\{\ \textcolor{keywordflow}{return}\ Config::TERRAIN\_CODE\_SWAMP;\ \}}
+\DoxyCodeLine{00090\ \};}
+\DoxyCodeLine{00091\ }
+\DoxyCodeLine{00100\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classObstacle}{Obstacle}}\ \{}
+\DoxyCodeLine{00101\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00102\ \ \ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{classObstacle}{\string~Obstacle}}()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00103\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{string}\ name()\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00105\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keyword}{const}\ \mbox{\hyperlink{classUnit}{Unit}}*\ \mbox{\hyperlink{classObstacle_af8b963e3cd1ef74a4a614b7dc2b8b2f9}{requiredUnit}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \textcolor{keyword}{nullptr};\ \}}
+\DoxyCodeLine{00106\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{int}\ getCode()\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00107\ \ \ \ \ }
+\DoxyCodeLine{00108\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classObstacle_a5dea99427b309d0bd2fea925343978ec}{numOfObstacles}}();}
+\DoxyCodeLine{00109\ \ \ \ \ \textcolor{keyword}{static}\ unique\_ptr<Obstacle>\ \mbox{\hyperlink{classObstacle_aec457ebea6d1bf78f17d3fb564ce0ef1}{createObstacleByIndex}}(\textcolor{keywordtype}{int}\ index);}
+\DoxyCodeLine{00110\ \};}
+\DoxyCodeLine{00112\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classNone}{None}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classObstacle}{Obstacle}}\ \{}
+\DoxyCodeLine{00113\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00114\ \ \ \ \ \textcolor{keywordtype}{string}\ name()\textcolor{keyword}{\ const\ override\ }\{\ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}None"{}};\ \}}
+\DoxyCodeLine{00115\ \ \ \ \ \textcolor{keywordtype}{int}\ getCode()\textcolor{keyword}{\ const\ override\ }\{\ \textcolor{keywordflow}{return}\ Config::OBSTACLE\_CODE\_NONE;\ \}}
+\DoxyCodeLine{00116\ \};}
+\DoxyCodeLine{00117\ }
+\DoxyCodeLine{00119\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classRiver}{River}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classObstacle}{Obstacle}}\ \{}
+\DoxyCodeLine{00120\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00121\ \ \ \ \ \textcolor{keywordtype}{string}\ name()\textcolor{keyword}{\ const\ override\ }\{\ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}River"{}};\ \}}
+\DoxyCodeLine{00122\ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{classUnit}{Unit}}*\ \mbox{\hyperlink{classRiver_a761aa8be7d90ae3883507126020832eb}{requiredUnit}}()\textcolor{keyword}{\ const\ override\ }\{}
+\DoxyCodeLine{00123\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ findUnitByName(\textcolor{stringliteral}{"{}Constructors"{}});}
+\DoxyCodeLine{00124\ \ \ \ \ \}}
+\DoxyCodeLine{00125\ \ \ \ \ \textcolor{keywordtype}{int}\ getCode()\textcolor{keyword}{\ const\ override\ }\{\ \textcolor{keywordflow}{return}\ Config::OBSTACLE\_CODE\_RIVER;\ \}}
+\DoxyCodeLine{00126\ \};}
+\DoxyCodeLine{00127\ }
+\DoxyCodeLine{00129\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classCliff}{Cliff}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classObstacle}{Obstacle}}\ \{}
+\DoxyCodeLine{00130\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00131\ \ \ \ \ \textcolor{keywordtype}{string}\ name()\textcolor{keyword}{\ const\ override\ }\{\ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}Cliff"{}};\ \}}
+\DoxyCodeLine{00132\ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{classUnit}{Unit}}*\ \mbox{\hyperlink{classCliff_ab89d7f9879f4154c8c4b5e7ce98dabd1}{requiredUnit}}()\textcolor{keyword}{\ const\ override\ }\{}
+\DoxyCodeLine{00133\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ findUnitByName(\textcolor{stringliteral}{"{}Horse"{}});}
+\DoxyCodeLine{00134\ \ \ \ \ \}}
+\DoxyCodeLine{00135\ \ \ \ \ \textcolor{keywordtype}{int}\ getCode()\textcolor{keyword}{\ const\ override\ }\{\ \textcolor{keywordflow}{return}\ Config::OBSTACLE\_CODE\_CLIFF;\ \}}
+\DoxyCodeLine{00136\ \};}
+\DoxyCodeLine{00137\ }
+\DoxyCodeLine{00138\ }
+\DoxyCodeLine{00139\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ TERRAIN\_H}}
+
+\end{DoxyCode}

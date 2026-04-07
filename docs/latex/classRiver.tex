@@ -1,0 +1,91 @@
+\doxysection{River Class Reference}
+\hypertarget{classRiver}{}\label{classRiver}\index{River@{River}}
+
+
+Class for \doxylink{classRiver}{River} obstacle.  
+
+
+
+
+{\ttfamily \#include $<$Terrain.\+h$>$}
+
+
+
+Inheritance diagram for River\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classRiver__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for River\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classRiver__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+string \mbox{\hyperlink{classRiver_a5630395ad155d2deb6e2938f4dea55ae}{name}} () const override
+\item 
+const \mbox{\hyperlink{classUnit}{Unit}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classRiver_a761aa8be7d90ae3883507126020832eb}{required\+Unit}} () const override
+\begin{DoxyCompactList}\small\item\em Get the unit required to pass the obstacle. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classRiver_a1449ce446cb6274dda58b3c984a4ae4d}{get\+Code}} () const override
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Additional Inherited Members}
+\doxysubsection*{Static Public Member Functions inherited from \mbox{\hyperlink{classObstacle}{Obstacle}}}
+\begin{DoxyCompactItemize}
+\item 
+static int {\bfseries num\+Of\+Obstacles} ()
+\begin{DoxyCompactList}\small\item\em Returns the number of obstacle types. \end{DoxyCompactList}\item 
+static unique\+\_\+ptr$<$ \mbox{\hyperlink{classObstacle}{Obstacle}} $>$ \mbox{\hyperlink{classObstacle_aec457ebea6d1bf78f17d3fb564ce0ef1}{create\+Obstacle\+By\+Index}} (int index)
+\begin{DoxyCompactList}\small\item\em Creates an obstacle object based on the given index, called by \doxylink{classGame_a5601341b2df25e4a1c7bda8dcadb4c2b}{Game\+::generate\+Game\+Field}. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Class for \doxylink{classRiver}{River} obstacle. 
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classRiver_a1449ce446cb6274dda58b3c984a4ae4d}\index{River@{River}!getCode@{getCode}}
+\index{getCode@{getCode}!River@{River}}
+\doxysubsubsection{\texorpdfstring{getCode()}{getCode()}}
+{\footnotesize\ttfamily \label{classRiver_a1449ce446cb6274dda58b3c984a4ae4d} 
+int River\+::get\+Code (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classObstacle}{Obstacle}}.
+
+\Hypertarget{classRiver_a5630395ad155d2deb6e2938f4dea55ae}\index{River@{River}!name@{name}}
+\index{name@{name}!River@{River}}
+\doxysubsubsection{\texorpdfstring{name()}{name()}}
+{\footnotesize\ttfamily \label{classRiver_a5630395ad155d2deb6e2938f4dea55ae} 
+string River\+::name (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classObstacle}{Obstacle}}.
+
+\Hypertarget{classRiver_a761aa8be7d90ae3883507126020832eb}\index{River@{River}!requiredUnit@{requiredUnit}}
+\index{requiredUnit@{requiredUnit}!River@{River}}
+\doxysubsubsection{\texorpdfstring{requiredUnit()}{requiredUnit()}}
+{\footnotesize\ttfamily \label{classRiver_a761aa8be7d90ae3883507126020832eb} 
+const \mbox{\hyperlink{classUnit}{Unit}} \texorpdfstring{$\ast$}{*} River\+::required\+Unit (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Get the unit required to pass the obstacle. 
+
+
+
+Reimplemented from \mbox{\hyperlink{classObstacle_af8b963e3cd1ef74a4a614b7dc2b8b2f9}{Obstacle}}.
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+src/Terrain.\+h\end{DoxyCompactItemize}

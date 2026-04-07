@@ -1,0 +1,91 @@
+\doxysection{Cliff Class Reference}
+\hypertarget{classCliff}{}\label{classCliff}\index{Cliff@{Cliff}}
+
+
+Class for \doxylink{classCliff}{Cliff} obstacle.  
+
+
+
+
+{\ttfamily \#include $<$Terrain.\+h$>$}
+
+
+
+Inheritance diagram for Cliff\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classCliff__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Cliff\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classCliff__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+string \mbox{\hyperlink{classCliff_a91c5da3373fdf4cad72878d9d96d0fe9}{name}} () const override
+\item 
+const \mbox{\hyperlink{classUnit}{Unit}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classCliff_ab89d7f9879f4154c8c4b5e7ce98dabd1}{required\+Unit}} () const override
+\begin{DoxyCompactList}\small\item\em Get the unit required to pass the obstacle. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classCliff_acfbb3a0457eeb7915bb2c0ac70557415}{get\+Code}} () const override
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Additional Inherited Members}
+\doxysubsection*{Static Public Member Functions inherited from \mbox{\hyperlink{classObstacle}{Obstacle}}}
+\begin{DoxyCompactItemize}
+\item 
+static int {\bfseries num\+Of\+Obstacles} ()
+\begin{DoxyCompactList}\small\item\em Returns the number of obstacle types. \end{DoxyCompactList}\item 
+static unique\+\_\+ptr$<$ \mbox{\hyperlink{classObstacle}{Obstacle}} $>$ \mbox{\hyperlink{classObstacle_aec457ebea6d1bf78f17d3fb564ce0ef1}{create\+Obstacle\+By\+Index}} (int index)
+\begin{DoxyCompactList}\small\item\em Creates an obstacle object based on the given index, called by \doxylink{classGame_a5601341b2df25e4a1c7bda8dcadb4c2b}{Game\+::generate\+Game\+Field}. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Class for \doxylink{classCliff}{Cliff} obstacle. 
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classCliff_acfbb3a0457eeb7915bb2c0ac70557415}\index{Cliff@{Cliff}!getCode@{getCode}}
+\index{getCode@{getCode}!Cliff@{Cliff}}
+\doxysubsubsection{\texorpdfstring{getCode()}{getCode()}}
+{\footnotesize\ttfamily \label{classCliff_acfbb3a0457eeb7915bb2c0ac70557415} 
+int Cliff\+::get\+Code (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classObstacle}{Obstacle}}.
+
+\Hypertarget{classCliff_a91c5da3373fdf4cad72878d9d96d0fe9}\index{Cliff@{Cliff}!name@{name}}
+\index{name@{name}!Cliff@{Cliff}}
+\doxysubsubsection{\texorpdfstring{name()}{name()}}
+{\footnotesize\ttfamily \label{classCliff_a91c5da3373fdf4cad72878d9d96d0fe9} 
+string Cliff\+::name (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classObstacle}{Obstacle}}.
+
+\Hypertarget{classCliff_ab89d7f9879f4154c8c4b5e7ce98dabd1}\index{Cliff@{Cliff}!requiredUnit@{requiredUnit}}
+\index{requiredUnit@{requiredUnit}!Cliff@{Cliff}}
+\doxysubsubsection{\texorpdfstring{requiredUnit()}{requiredUnit()}}
+{\footnotesize\ttfamily \label{classCliff_ab89d7f9879f4154c8c4b5e7ce98dabd1} 
+const \mbox{\hyperlink{classUnit}{Unit}} \texorpdfstring{$\ast$}{*} Cliff\+::required\+Unit (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Get the unit required to pass the obstacle. 
+
+
+
+Reimplemented from \mbox{\hyperlink{classObstacle_af8b963e3cd1ef74a4a614b7dc2b8b2f9}{Obstacle}}.
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+src/Terrain.\+h\end{DoxyCompactItemize}

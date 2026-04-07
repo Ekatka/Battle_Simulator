@@ -1,0 +1,221 @@
+\doxysection{Evaluator Class Reference}
+\hypertarget{classEvaluator}{}\label{classEvaluator}\index{Evaluator@{Evaluator}}
+
+
+\doxylink{classEvaluator}{Evaluator} class, parses the expression and evaluates it.  
+
+
+
+
+{\ttfamily \#include $<$Evaluator.\+h$>$}
+
+
+
+Collaboration diagram for Evaluator\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=348pt]{classEvaluator__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classEvaluator_a1bd478f8ac379451cd91431754f2aef8}{Evaluator}} (const string \&expr\+To\+Parse, const vector$<$ int $>$ \&\mbox{\hyperlink{classEvaluator_a8449dcad6f39d8f62b6ddb154aa4f07c}{units\+Alive}})
+\begin{DoxyCompactList}\small\item\em Constructor for \doxylink{classEvaluator}{Evaluator}. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classEvaluator_a4e8edcd3bc987e9c60d063b2a5b7cf56}{parse}} ()
+\begin{DoxyCompactList}\small\item\em Parse the expression. \end{DoxyCompactList}\item 
+bool\+\_\+ptr \mbox{\hyperlink{classEvaluator_aad1fb0a21ac48c920899f50ee757fc07}{Parse\+Condition}} ()
+\begin{DoxyCompactList}\small\item\em Parse the condition. \end{DoxyCompactList}\item 
+val\+\_\+t \mbox{\hyperlink{classEvaluator_aa8a087b08a251a14200101923447b608}{eval}} (Vars\+Map \&Vars)
+\begin{DoxyCompactList}\small\item\em Evaluate the expression. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static const \mbox{\hyperlink{classUnit}{Unit}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classEvaluator_a292eed920234870bb5f6f31c05ad1b4f}{find\+Unit\+By\+Name\+For\+Evaluator}} (const std\+::string \&name)
+\begin{DoxyCompactList}\small\item\em Helper function to find unit by name, handling GET\+\_\+ prefix and case conversion. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classEvaluator_a3958f21d7a647af5fc54c0c45056c079}\label{classEvaluator_a3958f21d7a647af5fc54c0c45056c079} 
+owner\+\_\+ptr\+\_\+t {\bfseries ParseA} ()
+\begin{DoxyCompactList}\small\item\em parsing addition and subtraction \end{DoxyCompactList}\item 
+\Hypertarget{classEvaluator_a07e3c23b3f834865e536d1250108d91f}\label{classEvaluator_a07e3c23b3f834865e536d1250108d91f} 
+owner\+\_\+ptr\+\_\+t {\bfseries ParseM} ()
+\begin{DoxyCompactList}\small\item\em parsing multiplication and division \end{DoxyCompactList}\item 
+owner\+\_\+ptr\+\_\+t \mbox{\hyperlink{classEvaluator_a4dc47fc4d42a122efdff817d8d2781bd}{ParseT}} ()
+\begin{DoxyCompactList}\small\item\em Parsing individual terms and parentheses. \end{DoxyCompactList}\item 
+\Hypertarget{classEvaluator_a3432ed851003f7bd219a7e47bc7fb007}\label{classEvaluator_a3432ed851003f7bd219a7e47bc7fb007} 
+bool\+\_\+ptr {\bfseries Parse\+Or} ()
+\begin{DoxyCompactList}\small\item\em parsing logical OR \end{DoxyCompactList}\item 
+\Hypertarget{classEvaluator_a2529fcd6afa1f0c5039cbca519d47c91}\label{classEvaluator_a2529fcd6afa1f0c5039cbca519d47c91} 
+bool\+\_\+ptr {\bfseries Parse\+And} ()
+\begin{DoxyCompactList}\small\item\em parsing logical AND \end{DoxyCompactList}\item 
+\Hypertarget{classEvaluator_aed6bba6b413f3742768b32e83e1f2490}\label{classEvaluator_aed6bba6b413f3742768b32e83e1f2490} 
+bool\+\_\+ptr {\bfseries Parse\+Last} ()
+\begin{DoxyCompactList}\small\item\em parsing what is left at after AND and OR \end{DoxyCompactList}\item 
+\Hypertarget{classEvaluator_a97b3e2428641627db62f687909835344}\label{classEvaluator_a97b3e2428641627db62f687909835344} 
+bool\+\_\+ptr {\bfseries Parse\+Comparison} ()
+\begin{DoxyCompactList}\small\item\em parsing comparison operators \end{DoxyCompactList}\item 
+\Hypertarget{classEvaluator_a5896830c57873925cb22c1a0fbd21f7d}\label{classEvaluator_a5896830c57873925cb22c1a0fbd21f7d} 
+char {\bfseries next} ()
+\begin{DoxyCompactList}\small\item\em Get the next character, but don\textquotesingle{}t process it -\/ skips whitespace. \end{DoxyCompactList}\item 
+\Hypertarget{classEvaluator_a34c592fc54d1c8fed7f181944b32eefb}\label{classEvaluator_a34c592fc54d1c8fed7f181944b32eefb} 
+void {\bfseries eat} ()
+\begin{DoxyCompactList}\small\item\em process the current character \end{DoxyCompactList}\item 
+\Hypertarget{classEvaluator_a93932e263094519ddf233b1e2e00b4a6}\label{classEvaluator_a93932e263094519ddf233b1e2e00b4a6} 
+string {\bfseries eat\+Identifier} ()
+\begin{DoxyCompactList}\small\item\em process the identifier \end{DoxyCompactList}\item 
+\Hypertarget{classEvaluator_a3cdca420243f28e534c909c6bc14be40}\label{classEvaluator_a3cdca420243f28e534c909c6bc14be40} 
+val\+\_\+t {\bfseries eat\+Number} ()
+\begin{DoxyCompactList}\small\item\em process the number \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classEvaluator_a5f8ffdeb9f0b8447628b26cea7708e08}{Unit\+Count\+By\+Name}} (const std\+::string \&name, const std\+::vector$<$ int $>$ \&\mbox{\hyperlink{classEvaluator_a8449dcad6f39d8f62b6ddb154aa4f07c}{units\+Alive}})
+\begin{DoxyCompactList}\small\item\em Get the count of units by name. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classEvaluator_a0080b9cc8c94c94a3c08cddd389b9d44}\label{classEvaluator_a0080b9cc8c94c94a3c08cddd389b9d44} 
+unique\+\_\+ptr$<$ istringstream $>$ {\bfseries s\+\_\+}
+\begin{DoxyCompactList}\small\item\em String stream to parse the expression. \end{DoxyCompactList}\item 
+\Hypertarget{classEvaluator_a7eb0ec96db08d68a2285443de8e11bd2}\label{classEvaluator_a7eb0ec96db08d68a2285443de8e11bd2} 
+char {\bfseries next\+\_\+}
+\begin{DoxyCompactList}\small\item\em Next character to parse. \end{DoxyCompactList}\item 
+\Hypertarget{classEvaluator_a3c6b2609b0e957e08d5eeb1931f93ae9}\label{classEvaluator_a3c6b2609b0e957e08d5eeb1931f93ae9} 
+char {\bfseries cur\+\_\+}
+\begin{DoxyCompactList}\small\item\em Current character to parse. \end{DoxyCompactList}\item 
+\Hypertarget{classEvaluator_a695714825a7dfd9e60a2803dc1728e44}\label{classEvaluator_a695714825a7dfd9e60a2803dc1728e44} 
+owner\+\_\+ptr\+\_\+t {\bfseries root} = nullptr
+\begin{DoxyCompactList}\small\item\em Root node of the expression. \end{DoxyCompactList}\item 
+\Hypertarget{classEvaluator_a8449dcad6f39d8f62b6ddb154aa4f07c}\label{classEvaluator_a8449dcad6f39d8f62b6ddb154aa4f07c} 
+const vector$<$ int $>$ \& {\bfseries units\+Alive}
+\begin{DoxyCompactList}\small\item\em Vector of units alive. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\doxylink{classEvaluator}{Evaluator} class, parses the expression and evaluates it. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classEvaluator_a1bd478f8ac379451cd91431754f2aef8}\index{Evaluator@{Evaluator}!Evaluator@{Evaluator}}
+\index{Evaluator@{Evaluator}!Evaluator@{Evaluator}}
+\doxysubsubsection{\texorpdfstring{Evaluator()}{Evaluator()}}
+{\footnotesize\ttfamily \label{classEvaluator_a1bd478f8ac379451cd91431754f2aef8} 
+Evaluator\+::\+Evaluator (\begin{DoxyParamCaption}\item[{const string \&}]{expr\+To\+Parse}{, }\item[{const vector$<$ int $>$ \&}]{units\+Alive}{}\end{DoxyParamCaption})}
+
+
+
+Constructor for \doxylink{classEvaluator}{Evaluator}. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em expr\+To\+Parse} & Expression string to parse \\
+\hline
+{\em units\+Alive} & Vector of units alive for function evaluation \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classEvaluator_aa8a087b08a251a14200101923447b608}\index{Evaluator@{Evaluator}!eval@{eval}}
+\index{eval@{eval}!Evaluator@{Evaluator}}
+\doxysubsubsection{\texorpdfstring{eval()}{eval()}}
+{\footnotesize\ttfamily \label{classEvaluator_aa8a087b08a251a14200101923447b608} 
+val\+\_\+t Evaluator\+::eval (\begin{DoxyParamCaption}\item[{Vars\+Map \&}]{Vars}{}\end{DoxyParamCaption})}
+
+
+
+Evaluate the expression. 
+
+Evaluating from the root.
+
+
+\begin{DoxyParams}{Parameters}
+{\em Vars} & Map of variables and their values \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Value of the evaluated expression 
+\end{DoxyReturn}
+\Hypertarget{classEvaluator_a292eed920234870bb5f6f31c05ad1b4f}\index{Evaluator@{Evaluator}!findUnitByNameForEvaluator@{findUnitByNameForEvaluator}}
+\index{findUnitByNameForEvaluator@{findUnitByNameForEvaluator}!Evaluator@{Evaluator}}
+\doxysubsubsection{\texorpdfstring{findUnitByNameForEvaluator()}{findUnitByNameForEvaluator()}}
+{\footnotesize\ttfamily \label{classEvaluator_a292eed920234870bb5f6f31c05ad1b4f} 
+const \mbox{\hyperlink{classUnit}{Unit}} \texorpdfstring{$\ast$}{*} Evaluator\+::find\+Unit\+By\+Name\+For\+Evaluator (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{name}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Helper function to find unit by name, handling GET\+\_\+ prefix and case conversion. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em name} & -\/ the name (may have GET\+\_\+ prefix and be in any case) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+the unit if found, otherwise nullptr 
+\end{DoxyReturn}
+\Hypertarget{classEvaluator_a4e8edcd3bc987e9c60d063b2a5b7cf56}\index{Evaluator@{Evaluator}!parse@{parse}}
+\index{parse@{parse}!Evaluator@{Evaluator}}
+\doxysubsubsection{\texorpdfstring{parse()}{parse()}}
+{\footnotesize\ttfamily \label{classEvaluator_a4e8edcd3bc987e9c60d063b2a5b7cf56} 
+void Evaluator\+::parse (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Parse the expression. 
+
+parsing the expression either as a condition or an expression \Hypertarget{classEvaluator_aad1fb0a21ac48c920899f50ee757fc07}\index{Evaluator@{Evaluator}!ParseCondition@{ParseCondition}}
+\index{ParseCondition@{ParseCondition}!Evaluator@{Evaluator}}
+\doxysubsubsection{\texorpdfstring{ParseCondition()}{ParseCondition()}}
+{\footnotesize\ttfamily \label{classEvaluator_aad1fb0a21ac48c920899f50ee757fc07} 
+bool\+\_\+ptr Evaluator\+::\+Parse\+Condition (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Parse the condition. 
+
+Parsing the condition, starting with Parse\+Or.
+
+Parses a boolean condition recursively. Supports logical operators and, or, not and comparisons. \begin{DoxyReturn}{Returns}
+Pointer to the root of the boolean expression tree
+
+Pointer to the root of the boolean expression tree 
+\end{DoxyReturn}
+\Hypertarget{classEvaluator_a4dc47fc4d42a122efdff817d8d2781bd}\index{Evaluator@{Evaluator}!ParseT@{ParseT}}
+\index{ParseT@{ParseT}!Evaluator@{Evaluator}}
+\doxysubsubsection{\texorpdfstring{ParseT()}{ParseT()}}
+{\footnotesize\ttfamily \label{classEvaluator_a4dc47fc4d42a122efdff817d8d2781bd} 
+owner\+\_\+ptr\+\_\+t Evaluator\+::\+ParseT (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Parsing individual terms and parentheses. 
+
+Handles unary minus, parentheses, numbers, variables, functions, and RAND() calls \begin{DoxyReturn}{Returns}
+Pointer to the parsed term node 
+\end{DoxyReturn}
+\Hypertarget{classEvaluator_a5f8ffdeb9f0b8447628b26cea7708e08}\index{Evaluator@{Evaluator}!UnitCountByName@{UnitCountByName}}
+\index{UnitCountByName@{UnitCountByName}!Evaluator@{Evaluator}}
+\doxysubsubsection{\texorpdfstring{UnitCountByName()}{UnitCountByName()}}
+{\footnotesize\ttfamily \label{classEvaluator_a5f8ffdeb9f0b8447628b26cea7708e08} 
+int Evaluator\+::\+Unit\+Count\+By\+Name (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{name}{, }\item[{const std\+::vector$<$ int $>$ \&}]{units\+Alive}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Get the count of units by name. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em name} & \doxylink{classUnit}{Unit} name \\
+\hline
+{\em units\+Alive} & Vector of units alive \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Count of units of the specified type 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+src/Evaluator.\+h\item 
+src/Evaluator.\+cpp\end{DoxyCompactItemize}

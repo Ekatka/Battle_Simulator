@@ -1,0 +1,172 @@
+\doxysection{Game Class Reference}
+\hypertarget{classGame}{}\label{classGame}\index{Game@{Game}}
+
+
+Main game class.  
+
+
+
+
+{\ttfamily \#include $<$Game\+Manager.\+h$>$}
+
+
+
+Collaboration diagram for Game\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=341pt]{classGame__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classGame_ad59df6562a58a614fda24622d3715b65}\label{classGame_ad59df6562a58a614fda24622d3715b65} 
+{\bfseries Game} ()
+\begin{DoxyCompactList}\small\item\em Constructor for \doxylink{classGame}{Game} class. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classGame_a319b71bbb09a0a158ca88bcacb1749c3}{Start\+Game}} (const string \&first\+Player\+Strategy, const string \&second\+Player\+Strategy)
+\begin{DoxyCompactList}\small\item\em Starting the game. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classGame_af50ac04eb590e7d88b601d17298cf3bc}{Play}} ()
+\begin{DoxyCompactList}\small\item\em Playing one round of the game. \end{DoxyCompactList}\item 
+\Hypertarget{classGame_accaac252de1bfe948f90e56ba40cbb21}\label{classGame_accaac252de1bfe948f90e56ba40cbb21} 
+int {\bfseries get\+Position} () const
+\begin{DoxyCompactList}\small\item\em Getting the current position on the field. \end{DoxyCompactList}\item 
+\Hypertarget{classGame_ab14b62cd56c4ec62fdcdc49c7d93b37b}\label{classGame_ab14b62cd56c4ec62fdcdc49c7d93b37b} 
+int {\bfseries get\+No\+Progress\+Rounds} () const
+\begin{DoxyCompactList}\small\item\em Getting the number of rounds where players stay on the same position. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classGame_a35bbfc8d8d1df4ee89c2c9e134db7280}\label{classGame_a35bbfc8d8d1df4ee89c2c9e134db7280} 
+static constexpr int {\bfseries MAX\+\_\+\+NO\+\_\+\+PROGRESS\+\_\+\+ROUNDS} = 2
+\begin{DoxyCompactList}\small\item\em Maximum number of rounds where players stay on the same position. \end{DoxyCompactList}\item 
+\Hypertarget{classGame_af4fd3037142461c7607461e9fec65d5c}\label{classGame_af4fd3037142461c7607461e9fec65d5c} 
+static constexpr int {\bfseries MAX\+\_\+\+TOTAL\+\_\+\+ROUNDS} = 100
+\begin{DoxyCompactList}\small\item\em Maximum number of rounds in the game. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+unique\+\_\+ptr$<$ \mbox{\hyperlink{classGameField}{Game\+Field}} $>$ \mbox{\hyperlink{classGame_a5601341b2df25e4a1c7bda8dcadb4c2b}{generate\+Game\+Field}} ()
+\begin{DoxyCompactList}\small\item\em generating individual game field \end{DoxyCompactList}\item 
+vector$<$ field\+Pointer $>$ \mbox{\hyperlink{classGame_a5be91b84a249d6cece07fa50176aaa8e}{generate\+Map}} ()
+\begin{DoxyCompactList}\small\item\em generating the map and logging it \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classGame_a09488d8c092d1b90423f63dd370c6778}{Find\+Winner}} (const \mbox{\hyperlink{classTerrain}{Terrain}} \&terrain, const \mbox{\hyperlink{classObstacle}{Obstacle}} \&obstacle, vector$<$ int $>$ \&first\+Strategy, vector$<$ int $>$ \&second\+Strategy)
+\begin{DoxyCompactList}\small\item\em finding winner of the round and moving the position according to the winner \end{DoxyCompactList}\item 
+\Hypertarget{classGame_ad65e983cfb616e2fb96650de065e9f0f}\label{classGame_ad65e983cfb616e2fb96650de065e9f0f} 
+double {\bfseries calculate\+Power} (const vector$<$ int $>$ \&units, const \mbox{\hyperlink{classTerrain}{Terrain}} \&terrain)
+\begin{DoxyCompactList}\small\item\em calculating the power of the player based on units and terrain \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classGame_a6a6dfc82106bb4f9f2b7295de626c7d9}\label{classGame_a6a6dfc82106bb4f9f2b7295de626c7d9} 
+unique\+\_\+ptr$<$ \mbox{\hyperlink{classTerrain}{Terrain}} $>$ {\bfseries cur\+Terrain}
+\begin{DoxyCompactList}\small\item\em Current terrain object. \end{DoxyCompactList}\item 
+\Hypertarget{classGame_ae1e707bb216e940befe85f7c5fb1c2a8}\label{classGame_ae1e707bb216e940befe85f7c5fb1c2a8} 
+unique\+\_\+ptr$<$ \mbox{\hyperlink{classObstacle}{Obstacle}} $>$ {\bfseries cur\+Obstacle}
+\begin{DoxyCompactList}\small\item\em Current obstacle object. \end{DoxyCompactList}\item 
+\Hypertarget{classGame_a42caefeb3b8ed07f2bee6ba96140afbc}\label{classGame_a42caefeb3b8ed07f2bee6ba96140afbc} 
+int {\bfseries position}
+\begin{DoxyCompactList}\small\item\em Current position on the field. \end{DoxyCompactList}\item 
+\Hypertarget{classGame_ac28f6e64828ce7ec3e84e14a759038a9}\label{classGame_ac28f6e64828ce7ec3e84e14a759038a9} 
+bool {\bfseries same\+Place} = false
+\begin{DoxyCompactList}\small\item\em Information if players are on the same position as last round. \end{DoxyCompactList}\item 
+\Hypertarget{classGame_a1724c0c2844dbc7a709ab1d9f983c9b4}\label{classGame_a1724c0c2844dbc7a709ab1d9f983c9b4} 
+int {\bfseries gamesize}
+\begin{DoxyCompactList}\small\item\em Size of the field. \end{DoxyCompactList}\item 
+\Hypertarget{classGame_a672ef209ab5a40d8230fb742d9381dd8}\label{classGame_a672ef209ab5a40d8230fb742d9381dd8} 
+pair$<$ player\+Pointer, player\+Pointer $>$ {\bfseries players}
+\begin{DoxyCompactList}\small\item\em Pointers to players. \end{DoxyCompactList}\item 
+\Hypertarget{classGame_a9119216c653ac35f05b0fdf7515a1ec4}\label{classGame_a9119216c653ac35f05b0fdf7515a1ec4} 
+vector$<$ field\+Pointer $>$ {\bfseries game\+Map}
+\begin{DoxyCompactList}\small\item\em game map which has pointers to \doxylink{classGameField}{Game\+Field} objects \end{DoxyCompactList}\item 
+\Hypertarget{classGame_af5ccc42f61aa363c58e55fac60911111}\label{classGame_af5ccc42f61aa363c58e55fac60911111} 
+int {\bfseries no\+Progress\+Rounds} = 0
+\begin{DoxyCompactList}\small\item\em Number of rounds with no progress. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Main game class. 
+
+Main game class, has information has pointers to players, holds the map and manages individual rounds 
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classGame_a09488d8c092d1b90423f63dd370c6778}\index{Game@{Game}!FindWinner@{FindWinner}}
+\index{FindWinner@{FindWinner}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{FindWinner()}{FindWinner()}}
+{\footnotesize\ttfamily \label{classGame_a09488d8c092d1b90423f63dd370c6778} 
+void Game\+::\+Find\+Winner (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classTerrain}{Terrain}} \&}]{terrain}{, }\item[{const \mbox{\hyperlink{classObstacle}{Obstacle}} \&}]{obstacle}{, }\item[{vector$<$ int $>$ \&}]{first\+Strategy}{, }\item[{vector$<$ int $>$ \&}]{second\+Strategy}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+finding winner of the round and moving the position according to the winner 
+
+
+\begin{DoxyParams}{Parameters}
+{\em terrain} & \doxylink{classTerrain}{Terrain} object \\
+\hline
+{\em obstacle} & \doxylink{classObstacle}{Obstacle} object \\
+\hline
+{\em first\+Strategy} & Vector of units to send from first player \\
+\hline
+{\em second\+Strategy} & Vector of units to send from second player \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classGame_a5601341b2df25e4a1c7bda8dcadb4c2b}\index{Game@{Game}!generateGameField@{generateGameField}}
+\index{generateGameField@{generateGameField}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{generateGameField()}{generateGameField()}}
+{\footnotesize\ttfamily \label{classGame_a5601341b2df25e4a1c7bda8dcadb4c2b} 
+unique\+\_\+ptr$<$ \mbox{\hyperlink{classGameField}{Game\+Field}} $>$ Game\+::generate\+Game\+Field (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+generating individual game field 
+
+terrain has same probability of any types, obstacle has 1/4 change of being, then each type has half the chance \begin{DoxyReturn}{Returns}
+unique pointer to \doxylink{classGameField}{Game\+Field} object 
+\end{DoxyReturn}
+\Hypertarget{classGame_a5be91b84a249d6cece07fa50176aaa8e}\index{Game@{Game}!generateMap@{generateMap}}
+\index{generateMap@{generateMap}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{generateMap()}{generateMap()}}
+{\footnotesize\ttfamily \label{classGame_a5be91b84a249d6cece07fa50176aaa8e} 
+vector$<$ field\+Pointer $>$ Game\+::generate\+Map (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+generating the map and logging it 
+
+for each position on the field generate a game field \begin{DoxyReturn}{Returns}
+vector of pointers to \doxylink{classGameField}{Game\+Field} objects 
+\end{DoxyReturn}
+\Hypertarget{classGame_af50ac04eb590e7d88b601d17298cf3bc}\index{Game@{Game}!Play@{Play}}
+\index{Play@{Play}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{Play()}{Play()}}
+{\footnotesize\ttfamily \label{classGame_af50ac04eb590e7d88b601d17298cf3bc} 
+void Game\+::\+Play (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Playing one round of the game. 
+
+gets the field information, finds the players strategies, finds the winner of the round and moves the position according to the winner \Hypertarget{classGame_a319b71bbb09a0a158ca88bcacb1749c3}\index{Game@{Game}!StartGame@{StartGame}}
+\index{StartGame@{StartGame}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{StartGame()}{StartGame()}}
+{\footnotesize\ttfamily \label{classGame_a319b71bbb09a0a158ca88bcacb1749c3} 
+void Game\+::\+Start\+Game (\begin{DoxyParamCaption}\item[{const string \&}]{first\+Player\+Strategy}{, }\item[{const string \&}]{second\+Player\+Strategy}{}\end{DoxyParamCaption})}
+
+
+
+Starting the game. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em first\+Player\+Strategy} & Path to the first strategy file \\
+\hline
+{\em second\+Player\+Strategy} & Path to the second strategy file \\
+\hline
+\end{DoxyParams}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+src/Game\+Manager.\+h\item 
+src/Game\+Manager.\+cpp\end{DoxyCompactItemize}

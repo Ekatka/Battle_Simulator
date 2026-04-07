@@ -1,0 +1,92 @@
+\doxysection{Calculator Class Reference}
+\hypertarget{classCalculator}{}\label{classCalculator}\index{Calculator@{Calculator}}
+
+
+class that calculates value of expressions, holds evaluator, which parses it and is used to evaluate it  
+
+
+
+
+{\ttfamily \#include $<$Calculator.\+h$>$}
+
+
+
+Collaboration diagram for Calculator\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classCalculator__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classCalculator_adf568b2e0dacc9adf5b7d740622beb92}\label{classCalculator_adf568b2e0dacc9adf5b7d740622beb92} 
+{\bfseries Calculator} ()
+\begin{DoxyCompactList}\small\item\em Constructor for \doxylink{classCalculator}{Calculator} class. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classCalculator_a5b8d57ef9d72595f58d6c8359831716f}{Calculate\+Value}} (const std\+::string \&expression, std\+::unordered\+\_\+map$<$ std\+::string, int $>$ \&Vars, const \mbox{\hyperlink{structStrategyContext}{Strategy\+Context}} \&context)
+\begin{DoxyCompactList}\small\item\em Calculating the value of an expression. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classCalculator_a24971fc942e95d52262e620eac2b1e8b}{Calculate\+Condition}} (const std\+::string \&expression, std\+::unordered\+\_\+map$<$ std\+::string, int $>$ \&Vars, const \mbox{\hyperlink{structStrategyContext}{Strategy\+Context}} \&context)
+\begin{DoxyCompactList}\small\item\em Calculating the value of a condition. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classCalculator_ac999d8bb496e13cdd83f3e21111973cc}\label{classCalculator_ac999d8bb496e13cdd83f3e21111973cc} 
+\mbox{\hyperlink{classEvaluator}{Evaluator}} {\bfseries evaluator}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+class that calculates value of expressions, holds evaluator, which parses it and is used to evaluate it 
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classCalculator_a24971fc942e95d52262e620eac2b1e8b}\index{Calculator@{Calculator}!CalculateCondition@{CalculateCondition}}
+\index{CalculateCondition@{CalculateCondition}!Calculator@{Calculator}}
+\doxysubsubsection{\texorpdfstring{CalculateCondition()}{CalculateCondition()}}
+{\footnotesize\ttfamily \label{classCalculator_a24971fc942e95d52262e620eac2b1e8b} 
+bool Calculator\+::\+Calculate\+Condition (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{expression}{, }\item[{std\+::unordered\+\_\+map$<$ std\+::string, int $>$ \&}]{Vars}{, }\item[{const \mbox{\hyperlink{structStrategyContext}{Strategy\+Context}} \&}]{context}{}\end{DoxyParamCaption})}
+
+
+
+Calculating the value of a condition. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em expression} & String expression to calculate the value of \\
+\hline
+{\em Vars} & Map of variables and their values \\
+\hline
+{\em context} & Strategy context \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Value of the condition 
+\end{DoxyReturn}
+\Hypertarget{classCalculator_a5b8d57ef9d72595f58d6c8359831716f}\index{Calculator@{Calculator}!CalculateValue@{CalculateValue}}
+\index{CalculateValue@{CalculateValue}!Calculator@{Calculator}}
+\doxysubsubsection{\texorpdfstring{CalculateValue()}{CalculateValue()}}
+{\footnotesize\ttfamily \label{classCalculator_a5b8d57ef9d72595f58d6c8359831716f} 
+int Calculator\+::\+Calculate\+Value (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{expression}{, }\item[{std\+::unordered\+\_\+map$<$ std\+::string, int $>$ \&}]{Vars}{, }\item[{const \mbox{\hyperlink{structStrategyContext}{Strategy\+Context}} \&}]{context}{}\end{DoxyParamCaption})}
+
+
+
+Calculating the value of an expression. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em expression} & String expression to calculate the value of \\
+\hline
+{\em Vars} & Map of variables and their values \\
+\hline
+{\em context} & Strategy context \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Value of the expression 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+src/Calculator.\+h\item 
+src/Calculator.\+cpp\end{DoxyCompactItemize}

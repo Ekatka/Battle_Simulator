@@ -1,0 +1,9 @@
+<map id="Obstacle" name="Obstacle">
+<area shape="rect" id="Node000001" title="Class for Obstacle &#45; what unit is required to pass the obstacle." alt="" coords="185,5,579,165"/>
+<area shape="rect" id="Node000002" href="$classCliff.html" title="Class for Cliff obstacle." alt="" coords="5,213,265,315"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="261,176,206,216,203,211,258,172"/>
+<area shape="rect" id="Node000003" href="$classNone.html" title="Class for No obstacle." alt="" coords="290,223,474,306"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="385,180,385,223,379,223,379,180"/>
+<area shape="rect" id="Node000004" href="$classRiver.html" title="Class for River obstacle." alt="" coords="499,213,759,315"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="506,172,561,211,558,216,503,176"/>
+</map>

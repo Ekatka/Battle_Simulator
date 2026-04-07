@@ -1,0 +1,3 @@
+<map id="GameField" name="GameField">
+<area shape="rect" id="Node000001" title="GameField class, holds terrain and obstacle on the field." alt="" coords="5,5,327,141"/>
+</map>

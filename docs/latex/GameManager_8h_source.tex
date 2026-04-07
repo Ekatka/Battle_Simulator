@@ -1,0 +1,81 @@
+\doxysection{Game\+Manager.\+h}
+\hypertarget{GameManager_8h_source}{}\label{GameManager_8h_source}\index{src/GameManager.h@{src/GameManager.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ GAMEMANAGER\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ GAMEMANAGER\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <memory>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ "{}Terrain.h"{}}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ "{}spdlog/spdlog.h"{}}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <spdlog/sinks/basic\_file\_sink.h>}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ "{}StrategyParser.h"{}}}
+\DoxyCodeLine{00011\ \textcolor{keyword}{using\ namespace\ }std;}
+\DoxyCodeLine{00012\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classGameField}{GameField}};}
+\DoxyCodeLine{00013\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classPlayer}{Player}};}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \textcolor{keyword}{using\ }fieldPointer\ =\ unique\_ptr<GameField>;}
+\DoxyCodeLine{00016\ \textcolor{keyword}{using\ }playerPointer\ =\ unique\_ptr<Player>;}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00018\ \textcolor{comment}{//GameField\ class,\ holds\ terrain\ and\ obstacle\ }}
+\DoxyCodeLine{00020\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classGameField_a893c1b44b776cdc82f7eee298b288162}{GameField}}\ \{}
+\DoxyCodeLine{00021\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00022\ \ \ \ \ unique\_ptr<Terrain>\ terrain;}
+\DoxyCodeLine{00023\ \ \ \ \ unique\_ptr<Obstacle>\ obstacle;}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00029\ \ \ \ \ \mbox{\hyperlink{classGameField_a893c1b44b776cdc82f7eee298b288162}{GameField}}(unique\_ptr<Terrain>\ terrain,\ unique\_ptr<Obstacle>\ obstacle);}
+\DoxyCodeLine{00032\ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{classTerrain}{Terrain}}\&\ \mbox{\hyperlink{classGameField_a6bb926dc675974d5e560d34ac2dcb562}{getTerrain}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00035\ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{classObstacle}{Obstacle}}\&\ \mbox{\hyperlink{classGameField_a404afe09ba494570f16e92a5e7f29d96}{getObstacle}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00036\ \};}
+\DoxyCodeLine{00037\ \textcolor{comment}{//Player\ class,\ holds\ players\ remaining\ units\ and\ strategy}}
+\DoxyCodeLine{00039\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classPlayer_a49f82e1b15b8042e472dc10f5258e4e1}{Player}}\ \{}
+\DoxyCodeLine{00040\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00042\ \ \ \ \ vector<int>\ \mbox{\hyperlink{classPlayer_ad17ad149ceb0b7d7cdca8979bb139b48}{unitsAlive}};}
+\DoxyCodeLine{00044\ \ \ \ \ \mbox{\hyperlink{classInterpretStrategy}{InterpretStrategy}}\ \mbox{\hyperlink{classPlayer_a8e2ebc58a310ae005a5911b351f58e39}{strategyInterpret}};}
+\DoxyCodeLine{00046\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classPlayer_a25700321bb09a1fc5345fc6f769a57c0}{wonLastRound}};}
+\DoxyCodeLine{00048\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classPlayer_a1988ba23819090d9ed4addc16c01bbca}{SetStartUnits}}();}
+\DoxyCodeLine{00049\ \ \ \ \ vector<int>\ \mbox{\hyperlink{classPlayer_a6194e91d821917d899bed1efdccad197}{ValidateMove}}(vector<int>\ strategy);}
+\DoxyCodeLine{00050\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classPlayer_af518e84c337c72e576d23370745f4a9d}{recountAlive}}(vector<int>\ strategy);}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00052\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00055\ \ \ \ \ \mbox{\hyperlink{classPlayer_a49f82e1b15b8042e472dc10f5258e4e1}{Player}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ filename);}
+\DoxyCodeLine{00062\ \ \ \ \ vector<int>\ \mbox{\hyperlink{classPlayer_ab9130cf49d8ada3ca1918037d08da6be}{play}}(\textcolor{keywordtype}{int}\ position,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{classTerrain}{Terrain}}\&\ terrain,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{classObstacle}{Obstacle}}\&\ obstacle,\ \textcolor{keyword}{const}\ vector<int>\&\ \mbox{\hyperlink{classPlayer_ad17ad149ceb0b7d7cdca8979bb139b48}{unitsAlive}});}
+\DoxyCodeLine{00065\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classPlayer_a3c3ab10ca1744a469e0e00b0ca45079d}{setWin}}(\textcolor{keywordtype}{bool}\ win);}
+\DoxyCodeLine{00066\ \ \ \ \ vector<int>\ getUnitsAlive()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classPlayer_ad17ad149ceb0b7d7cdca8979bb139b48}{unitsAlive}};\ \}}
+\DoxyCodeLine{00067\ \};}
+\DoxyCodeLine{00068\ \textcolor{comment}{//Main\ game\ class,\ has\ information\ has\ pointers\ to\ players,\ holds\ the\ map\ and\ manages\ individual\ rounds}}
+\DoxyCodeLine{00071\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classGame_ad59df6562a58a614fda24622d3715b65}{Game}}\ \{}
+\DoxyCodeLine{00072\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00074\ \ \ \ \ unique\_ptr<Terrain>\ \mbox{\hyperlink{classGame_a6a6dfc82106bb4f9f2b7295de626c7d9}{curTerrain}};}
+\DoxyCodeLine{00076\ \ \ \ \ unique\_ptr<Obstacle>\ \mbox{\hyperlink{classGame_ae1e707bb216e940befe85f7c5fb1c2a8}{curObstacle}};}
+\DoxyCodeLine{00078\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classGame_a42caefeb3b8ed07f2bee6ba96140afbc}{position}};}
+\DoxyCodeLine{00080\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classGame_ac28f6e64828ce7ec3e84e14a759038a9}{samePlace}}\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00082\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classGame_a1724c0c2844dbc7a709ab1d9f983c9b4}{gamesize}};}
+\DoxyCodeLine{00084\ \ \ \ \ pair<playerPointer,\ playerPointer>\ \mbox{\hyperlink{classGame_a672ef209ab5a40d8230fb742d9381dd8}{players}};}
+\DoxyCodeLine{00086\ \ \ \ \ vector<fieldPointer>\ \mbox{\hyperlink{classGame_a9119216c653ac35f05b0fdf7515a1ec4}{gameMap}};}
+\DoxyCodeLine{00088\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classGame_af5ccc42f61aa363c58e55fac60911111}{noProgressRounds}}\ =\ 0;}
+\DoxyCodeLine{00089\ }
+\DoxyCodeLine{00090\ \ \ \ \ unique\_ptr<GameField>\ \mbox{\hyperlink{classGame_a5601341b2df25e4a1c7bda8dcadb4c2b}{generateGameField}}();}
+\DoxyCodeLine{00091\ \ \ \ \ vector<fieldPointer>\ \mbox{\hyperlink{classGame_a5be91b84a249d6cece07fa50176aaa8e}{generateMap}}();}
+\DoxyCodeLine{00092\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classGame_a09488d8c092d1b90423f63dd370c6778}{FindWinner}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classTerrain}{Terrain}}\&\ terrain,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{classObstacle}{Obstacle}}\&\ obstacle,\ vector<int>\&\ firstStrategy,\ vector<int>\&\ secondStrategy);}
+\DoxyCodeLine{00093\ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classGame_ad65e983cfb616e2fb96650de065e9f0f}{calculatePower}}(\textcolor{keyword}{const}\ vector<int>\&\ units,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{classTerrain}{Terrain}}\&\ terrain);}
+\DoxyCodeLine{00094\ }
+\DoxyCodeLine{00095\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00097\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classGame_a35bbfc8d8d1df4ee89c2c9e134db7280}{MAX\_NO\_PROGRESS\_ROUNDS}}\ =\ 2;}
+\DoxyCodeLine{00099\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classGame_af4fd3037142461c7607461e9fec65d5c}{MAX\_TOTAL\_ROUNDS}}\ =\ 100;}
+\DoxyCodeLine{00101\ \ \ \ \ \mbox{\hyperlink{classGame_ad59df6562a58a614fda24622d3715b65}{Game}}();}
+\DoxyCodeLine{00105\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classGame_a319b71bbb09a0a158ca88bcacb1749c3}{StartGame}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ firstPlayerStrategy,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ secondPlayerStrategy);}
+\DoxyCodeLine{00107\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classGame_af50ac04eb590e7d88b601d17298cf3bc}{Play}}();}
+\DoxyCodeLine{00109\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classGame_accaac252de1bfe948f90e56ba40cbb21}{getPosition}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classGame_a42caefeb3b8ed07f2bee6ba96140afbc}{position}};\ \}}
+\DoxyCodeLine{00111\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classGame_ab14b62cd56c4ec62fdcdc49c7d93b37b}{getNoProgressRounds}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classGame_af5ccc42f61aa363c58e55fac60911111}{noProgressRounds}};\ \}}
+\DoxyCodeLine{00112\ \};}
+\DoxyCodeLine{00113\ }
+\DoxyCodeLine{00114\ \textcolor{comment}{//\ Starting\ game\ function}}
+\DoxyCodeLine{00115\ \textcolor{keywordtype}{void}\ RunGame(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ player1File,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ player2File);}
+\DoxyCodeLine{00116\ }
+\DoxyCodeLine{00117\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ GAMEMANAGER\_H}}
+
+\end{DoxyCode}

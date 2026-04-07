@@ -1,0 +1,48 @@
+\doxysection{Strategy\+Context Struct Reference}
+\hypertarget{structStrategyContext}{}\label{structStrategyContext}\index{StrategyContext@{StrategyContext}}
+
+
+Context for the round.  
+
+
+
+
+{\ttfamily \#include $<$Strategy\+Context.\+h$>$}
+
+
+
+Collaboration diagram for Strategy\+Context\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{structStrategyContext__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{structStrategyContext_aac93ef0121c47477cddbd03d2744b773}\label{structStrategyContext_aac93ef0121c47477cddbd03d2744b773} 
+const \mbox{\hyperlink{classObstacle}{Obstacle}} \texorpdfstring{$\ast$}{*} {\bfseries obstacle}
+\begin{DoxyCompactList}\small\item\em Pointer to the current obstacle. \end{DoxyCompactList}\item 
+\Hypertarget{structStrategyContext_ac4bf4c8aa7a23c9a8402983c2821a811}\label{structStrategyContext_ac4bf4c8aa7a23c9a8402983c2821a811} 
+const \mbox{\hyperlink{classTerrain}{Terrain}} \texorpdfstring{$\ast$}{*} {\bfseries terrain}
+\begin{DoxyCompactList}\small\item\em Pointer to the current terrain. \end{DoxyCompactList}\item 
+\Hypertarget{structStrategyContext_ab184402bdd0cfb6e370005548a1c25a2}\label{structStrategyContext_ab184402bdd0cfb6e370005548a1c25a2} 
+int {\bfseries position}
+\begin{DoxyCompactList}\small\item\em Current position on the field from players pov. \end{DoxyCompactList}\item 
+\Hypertarget{structStrategyContext_a9616e7428b22e27daed6bd25d5571826}\label{structStrategyContext_a9616e7428b22e27daed6bd25d5571826} 
+bool {\bfseries last\+Win}
+\begin{DoxyCompactList}\small\item\em Whether the player won the last round. \end{DoxyCompactList}\item 
+\Hypertarget{structStrategyContext_a07816bc6f667687c1a478a3464519e1a}\label{structStrategyContext_a07816bc6f667687c1a478a3464519e1a} 
+const std\+::vector$<$ int $>$ \texorpdfstring{$\ast$}{*} {\bfseries units\+Alive}
+\begin{DoxyCompactList}\small\item\em Pointer to vector of units alive for each unit type. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Context for the round. 
+
+Contains all information needed to evaluate strategy expressions for a single round 
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+src/Strategy\+Context.\+h\end{DoxyCompactItemize}

@@ -1,0 +1,79 @@
+\doxysection{Rand\+Node Class Reference}
+\hypertarget{classRandNode}{}\label{classRandNode}\index{RandNode@{RandNode}}
+
+
+Generates a random integer in the range \mbox{[}min, max\mbox{]} (inclusive), throws runtime\+\_\+error if min \texorpdfstring{$>$}{>} max.  
+
+
+
+
+{\ttfamily \#include $<$Evaluator.\+h$>$}
+
+
+
+Inheritance diagram for Rand\+Node\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=299pt]{classRandNode__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Rand\+Node\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=299pt]{classRandNode__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classRandNode_a90551a1f803a678f74a9330c2a2fbee2}\label{classRandNode_a90551a1f803a678f74a9330c2a2fbee2} 
+{\bfseries Rand\+Node} (owner\+\_\+ptr\+\_\+t min, owner\+\_\+ptr\+\_\+t max)
+\item 
+val\+\_\+t \mbox{\hyperlink{classRandNode_adb64d0e524d314c6f1acede7f4635f32}{eval}} (Vars\+Map \&Vars) const override
+\begin{DoxyCompactList}\small\item\em Evaluate the node. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classRandNode_ad604c41046208e233ec77695cdec6992}\label{classRandNode_ad604c41046208e233ec77695cdec6992} 
+owner\+\_\+ptr\+\_\+t {\bfseries min\+Node}
+\item 
+\Hypertarget{classRandNode_a89a2bb27057dda9d667605e100fcba59}\label{classRandNode_a89a2bb27057dda9d667605e100fcba59} 
+owner\+\_\+ptr\+\_\+t {\bfseries max\+Node}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Generates a random integer in the range \mbox{[}min, max\mbox{]} (inclusive), throws runtime\+\_\+error if min \texorpdfstring{$>$}{>} max. 
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classRandNode_adb64d0e524d314c6f1acede7f4635f32}\index{RandNode@{RandNode}!eval@{eval}}
+\index{eval@{eval}!RandNode@{RandNode}}
+\doxysubsubsection{\texorpdfstring{eval()}{eval()}}
+{\footnotesize\ttfamily \label{classRandNode_adb64d0e524d314c6f1acede7f4635f32} 
+val\+\_\+t Rand\+Node\+::eval (\begin{DoxyParamCaption}\item[{Vars\+Map \&}]{Vars}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Evaluate the node. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em Vars} & Map of variables and their values \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Value of the node 
+\end{DoxyReturn}
+
+
+Implements \mbox{\hyperlink{classAbstractNode_a94568e13c3ad35ee7b5fb9a486cacaaa}{Abstract\+Node}}.
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+src/Evaluator.\+h\end{DoxyCompactItemize}

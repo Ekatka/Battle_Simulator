@@ -1,0 +1,69 @@
+\doxysection{Abstract\+Node Class Reference}
+\hypertarget{classAbstractNode}{}\label{classAbstractNode}\index{AbstractNode@{AbstractNode}}
+
+
+Abstract node class, each has a function to evaluate itself.  
+
+
+
+
+{\ttfamily \#include $<$Evaluator.\+h$>$}
+
+
+
+Inheritance diagram for Abstract\+Node\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classAbstractNode__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Abstract\+Node\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=285pt]{classAbstractNode__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+virtual val\+\_\+t \mbox{\hyperlink{classAbstractNode_a94568e13c3ad35ee7b5fb9a486cacaaa}{eval}} (Vars\+Map \&Vars) const =0
+\begin{DoxyCompactList}\small\item\em Evaluate the node. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Abstract node class, each has a function to evaluate itself. 
+
+the expression is processed recursively into a tree of nodes and each node evaluates itself 
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classAbstractNode_a94568e13c3ad35ee7b5fb9a486cacaaa}\index{AbstractNode@{AbstractNode}!eval@{eval}}
+\index{eval@{eval}!AbstractNode@{AbstractNode}}
+\doxysubsubsection{\texorpdfstring{eval()}{eval()}}
+{\footnotesize\ttfamily \label{classAbstractNode_a94568e13c3ad35ee7b5fb9a486cacaaa} 
+virtual val\+\_\+t Abstract\+Node\+::eval (\begin{DoxyParamCaption}\item[{Vars\+Map \&}]{Vars}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Evaluate the node. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em Vars} & Map of variables and their values \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Value of the node 
+\end{DoxyReturn}
+
+
+Implemented in \mbox{\hyperlink{classconstNode_ad53e0aff3a0a3145065e73e63ffe4c24}{const\+Node}}, \mbox{\hyperlink{classDivideNode_a45d7b18df181160d0ca809445a374cd4}{Divide\+Node}}, \mbox{\hyperlink{classFunctionNode_ad48648a082e7094f37562865e9033245}{Function\+Node}}, \mbox{\hyperlink{classMinusNode_ab1f58299d6624068c74c3f302e5f1fd8}{Minus\+Node}}, \mbox{\hyperlink{classPlusNode_a848aedc47cb4fb7e9b98988312a63c50}{Plus\+Node}}, \mbox{\hyperlink{classRandNode_adb64d0e524d314c6f1acede7f4635f32}{Rand\+Node}}, \mbox{\hyperlink{classTimesNode_ac59421a2a5abc167656d56b5697b3a74}{Times\+Node}}, and \mbox{\hyperlink{classVarNode_a86b68b81d6ad9247d9fb6017eb870cbe}{Var\+Node}}.
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+src/Evaluator.\+h\end{DoxyCompactItemize}

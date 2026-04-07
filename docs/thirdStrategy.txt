@@ -1,0 +1,13 @@
+IF GET_OBSTACLE() == 2
+    IF GET_TERRAIN() == 0
+        LIGHT = GET_LIGHT()/5
+    ELSEIF GET_TERRAIN() == 3
+        HEAVY = GET_HEAVY()/4
+    ELSE
+        NORMAL = GET_NORMAL()/2
+    ENDIF
+ELSE
+    HORSE = 5
+    CONSTRUCTORS=5
+
+ENDIF    

@@ -1,0 +1,274 @@
+\doxysection{Interpret\+Strategy Class Reference}
+\hypertarget{classInterpretStrategy}{}\label{classInterpretStrategy}\index{InterpretStrategy@{InterpretStrategy}}
+
+
+Strategy parser -\/ play according to the strategy file.  
+
+
+
+
+{\ttfamily \#include $<$Strategy\+Parser.\+h$>$}
+
+
+
+Collaboration diagram for Interpret\+Strategy\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classInterpretStrategy__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{classInterpretStrategy_1_1IfBlock}{If\+Block}}
+\begin{DoxyCompactList}\small\item\em tracks the execution of ifblocks during evaluation \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classInterpretStrategy_a63a66708f751acff1f4bc8bae0ecae61}{Interpret\+Strategy}} (const string \&filename)
+\begin{DoxyCompactList}\small\item\em Constructor. \end{DoxyCompactList}\item 
+\Hypertarget{classInterpretStrategy_a457bf229680e30aad1cc8bbc7688af04}\label{classInterpretStrategy_a457bf229680e30aad1cc8bbc7688af04} 
+void {\bfseries Reset} ()
+\begin{DoxyCompactList}\small\item\em Reset the strategy parser to the start of the file. \end{DoxyCompactList}\item 
+vector$<$ int $>$ \mbox{\hyperlink{classInterpretStrategy_af24d6fe7dc75c1cb04a264ec243db6c6}{get\+Strategy}} (int position, const \mbox{\hyperlink{classTerrain}{Terrain}} \&terrain, const \mbox{\hyperlink{classObstacle}{Obstacle}} \&obstacle, bool last\+Win, const vector$<$ int $>$ \&units\+Alive)
+\begin{DoxyCompactList}\small\item\em Get the strategy for the current round. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+string \mbox{\hyperlink{classInterpretStrategy_a47f69ac0a062a4a405f84884ff04b5ae}{preprocess\+Line}} (const string \&line)
+\begin{DoxyCompactList}\small\item\em strips whitespaces, removes comments, converts to uppercase \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classInterpretStrategy_a190b1446fee8e140ea5841976e6e70dc}{is\+Assignment}} (const string \&line) const
+\begin{DoxyCompactList}\small\item\em Check if line is an assignment. \end{DoxyCompactList}\item 
+\Hypertarget{classInterpretStrategy_a29a2226976404ea85b5debb3ee433543}\label{classInterpretStrategy_a29a2226976404ea85b5debb3ee433543} 
+bool {\bfseries is\+If} (const string \&line) const
+\item 
+\Hypertarget{classInterpretStrategy_a8d131ba93c593d642a827174eb589275}\label{classInterpretStrategy_a8d131ba93c593d642a827174eb589275} 
+bool {\bfseries is\+Else\+If} (const string \&line) const
+\item 
+\Hypertarget{classInterpretStrategy_a3066ea12033dfecef91bf1182b1474eb}\label{classInterpretStrategy_a3066ea12033dfecef91bf1182b1474eb} 
+bool {\bfseries is\+Else} (const string \&line) const
+\item 
+\Hypertarget{classInterpretStrategy_a4b05f56002d171a9700c6a763ae3465b}\label{classInterpretStrategy_a4b05f56002d171a9700c6a763ae3465b} 
+bool {\bfseries is\+End\+If} (const string \&line) const
+\item 
+void \mbox{\hyperlink{classInterpretStrategy_a834cac36ee0b4f0597d3de821792cd9c}{handle\+Assignment}} (const string \&line)
+\begin{DoxyCompactList}\small\item\em Handles assignment of a variable to a value. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classInterpretStrategy_aca1c971a417e9c8939dee4b54edc783c}{handle\+If}} (const string \&line, vector$<$ \mbox{\hyperlink{classInterpretStrategy_1_1IfBlock}{If\+Block}} $>$ \&condition\+Stack, bool \&is\+Active)
+\begin{DoxyCompactList}\small\item\em Handles IF statement. \end{DoxyCompactList}\item 
+\Hypertarget{classInterpretStrategy_a87866f24c6e633bcf38f1683157c309f}\label{classInterpretStrategy_a87866f24c6e633bcf38f1683157c309f} 
+void {\bfseries handle\+Else\+If} (const string \&line, vector$<$ \mbox{\hyperlink{classInterpretStrategy_1_1IfBlock}{If\+Block}} $>$ \&condition\+Stack, bool \&is\+Active)
+\item 
+\Hypertarget{classInterpretStrategy_a40ae9bc1568b2022ad4eb620b7b5a07f}\label{classInterpretStrategy_a40ae9bc1568b2022ad4eb620b7b5a07f} 
+void {\bfseries handle\+Else} (vector$<$ \mbox{\hyperlink{classInterpretStrategy_1_1IfBlock}{If\+Block}} $>$ \&condition\+Stack, bool \&is\+Active)
+\item 
+\Hypertarget{classInterpretStrategy_a384d56a2eb4612645b3068cc1d7018da}\label{classInterpretStrategy_a384d56a2eb4612645b3068cc1d7018da} 
+void {\bfseries handle\+End\+If} (vector$<$ \mbox{\hyperlink{classInterpretStrategy_1_1IfBlock}{If\+Block}} $>$ \&condition\+Stack, bool \&is\+Active)
+\item 
+\Hypertarget{classInterpretStrategy_a5d00d999e08ec49280ca5ef157733565}\label{classInterpretStrategy_a5d00d999e08ec49280ca5ef157733565} 
+void {\bfseries initialize\+Strategy\+State} ()
+\begin{DoxyCompactList}\small\item\em Initializes the strategy state variables -\/ clears the variables. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classInterpretStrategy_a270c45b68e4cd2c6cafb526bb39ddbae}{set\+Context}} (int position, const \mbox{\hyperlink{classTerrain}{Terrain}} \&terrain, const \mbox{\hyperlink{classObstacle}{Obstacle}} \&obstacle, bool last\+Win, const vector$<$ int $>$ \&units\+Alive)
+\begin{DoxyCompactList}\small\item\em Sets the context for the current round. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classInterpretStrategy_aacfbf1bc66d1eab9f6654d938237c991}{process\+Strategy\+File}} (bool \&is\+Active, vector$<$ \mbox{\hyperlink{classInterpretStrategy_1_1IfBlock}{If\+Block}} $>$ \&condition\+Stack)
+\begin{DoxyCompactList}\small\item\em Processes the strategy file line by line. \end{DoxyCompactList}\item 
+\Hypertarget{classInterpretStrategy_add5869ea5eca9df6073355b8c23952b2}\label{classInterpretStrategy_add5869ea5eca9df6073355b8c23952b2} 
+void {\bfseries process\+Line} (const string \&line, bool \&is\+Active, vector$<$ \mbox{\hyperlink{classInterpretStrategy_1_1IfBlock}{If\+Block}} $>$ \&condition\+Stack)
+\begin{DoxyCompactList}\small\item\em Process a line from the strategy file. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classInterpretStrategy_a16ded6f6c47d187bd11ffebf6fecc803}{validate\+Condition\+Stack}} (const vector$<$ \mbox{\hyperlink{classInterpretStrategy_1_1IfBlock}{If\+Block}} $>$ \&condition\+Stack) const
+\begin{DoxyCompactList}\small\item\em validate that all if blocks are properly closed \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classInterpretStrategy_a6e85f2a52023475ec510568c8fbfbc51}\label{classInterpretStrategy_a6e85f2a52023475ec510568c8fbfbc51} 
+fstream {\bfseries file}
+\begin{DoxyCompactList}\small\item\em File stream to read the strategy file. \end{DoxyCompactList}\item 
+\Hypertarget{classInterpretStrategy_a06d47e01de8385ecf9f4b7d1b12001e9}\label{classInterpretStrategy_a06d47e01de8385ecf9f4b7d1b12001e9} 
+int {\bfseries Num\+Of\+Units}
+\begin{DoxyCompactList}\small\item\em Number of units in the game. \end{DoxyCompactList}\item 
+\Hypertarget{classInterpretStrategy_af697955ea86a68af372df1cead856686}\label{classInterpretStrategy_af697955ea86a68af372df1cead856686} 
+unordered\+\_\+map$<$ const \mbox{\hyperlink{classUnit}{Unit}} \texorpdfstring{$\ast$}{*}, int $>$ {\bfseries Unit\+To\+Position}
+\begin{DoxyCompactList}\small\item\em Canonical mapping of units to their position in the list of all units. \end{DoxyCompactList}\item 
+\Hypertarget{classInterpretStrategy_ab3bbce16e5a4f8962718f2b7d8e44ff3}\label{classInterpretStrategy_ab3bbce16e5a4f8962718f2b7d8e44ff3} 
+unordered\+\_\+map$<$ string, const \mbox{\hyperlink{classUnit}{Unit}} \texorpdfstring{$\ast$}{*} $>$ {\bfseries Name\+To\+Unit}
+\item 
+\Hypertarget{classInterpretStrategy_a527b364c718ef0d53e41f70234c4dde3}\label{classInterpretStrategy_a527b364c718ef0d53e41f70234c4dde3} 
+\mbox{\hyperlink{structStrategyContext}{Strategy\+Context}} {\bfseries context}
+\begin{DoxyCompactList}\small\item\em Context for the current round. \end{DoxyCompactList}\item 
+\Hypertarget{classInterpretStrategy_a0a5aba4c7a043c4827b3d46210d9543c}\label{classInterpretStrategy_a0a5aba4c7a043c4827b3d46210d9543c} 
+unordered\+\_\+map$<$ string, int $>$ {\bfseries Vars}
+\begin{DoxyCompactList}\small\item\em Map of variables to their values. \end{DoxyCompactList}\item 
+\Hypertarget{classInterpretStrategy_a81cc5774379a9be3813331d5e79661e0}\label{classInterpretStrategy_a81cc5774379a9be3813331d5e79661e0} 
+vector$<$ int $>$ {\bfseries Units\+To\+Send}
+\begin{DoxyCompactList}\small\item\em Units to send for the current round. \end{DoxyCompactList}\item 
+\Hypertarget{classInterpretStrategy_af25ef586020f3d38f441007a2257f94f}\label{classInterpretStrategy_af25ef586020f3d38f441007a2257f94f} 
+\mbox{\hyperlink{classCalculator}{Calculator}} {\bfseries calculator}
+\begin{DoxyCompactList}\small\item\em \doxylink{classCalculator}{Calculator} for evaluating expressions. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Strategy parser -\/ play according to the strategy file. 
+
+
+\begin{DoxyItemize}
+\item variables assignment
+\item conditions (IF, ELSEIF, ...)
+\item expression evaluations using \doxylink{classCalculator}{Calculator} class
+\item limited functions (GET\+\_\+\+WIN, GET\+\_\+\+POSITION, ...)
+\item validation of the strategy file 
+\end{DoxyItemize}\hypertarget{classInterpretStrategy_autotoc_md0}{}\doxysubsubsubsection{\texorpdfstring{Lifecycle and ownership}{Lifecycle and ownership}}\label{classInterpretStrategy_autotoc_md0}
+
+\begin{DoxyItemize}
+\item each player has its own interpret for the duration of the game 
+\end{DoxyItemize}
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classInterpretStrategy_a63a66708f751acff1f4bc8bae0ecae61}\index{InterpretStrategy@{InterpretStrategy}!InterpretStrategy@{InterpretStrategy}}
+\index{InterpretStrategy@{InterpretStrategy}!InterpretStrategy@{InterpretStrategy}}
+\doxysubsubsection{\texorpdfstring{InterpretStrategy()}{InterpretStrategy()}}
+{\footnotesize\ttfamily \label{classInterpretStrategy_a63a66708f751acff1f4bc8bae0ecae61} 
+Interpret\+Strategy\+::\+Interpret\+Strategy (\begin{DoxyParamCaption}\item[{const string \&}]{filename}{}\end{DoxyParamCaption})}
+
+
+
+Constructor. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em filename} & -\/ path to file with strategy \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classInterpretStrategy_af24d6fe7dc75c1cb04a264ec243db6c6}\index{InterpretStrategy@{InterpretStrategy}!getStrategy@{getStrategy}}
+\index{getStrategy@{getStrategy}!InterpretStrategy@{InterpretStrategy}}
+\doxysubsubsection{\texorpdfstring{getStrategy()}{getStrategy()}}
+{\footnotesize\ttfamily \label{classInterpretStrategy_af24d6fe7dc75c1cb04a264ec243db6c6} 
+vector$<$ int $>$ Interpret\+Strategy\+::get\+Strategy (\begin{DoxyParamCaption}\item[{int}]{position}{, }\item[{const \mbox{\hyperlink{classTerrain}{Terrain}} \&}]{terrain}{, }\item[{const \mbox{\hyperlink{classObstacle}{Obstacle}} \&}]{obstacle}{, }\item[{bool}]{last\+Win}{, }\item[{const vector$<$ int $>$ \&}]{units\+Alive}{}\end{DoxyParamCaption})}
+
+
+
+Get the strategy for the current round. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em position} & -\/ current position on the field \\
+\hline
+{\em terrain} & -\/ current terrain \\
+\hline
+{\em obstacle} & -\/ current obstacle \\
+\hline
+{\em last\+Win} & -\/ whether the last round was won \\
+\hline
+{\em units\+Alive} & -\/ number of units alive for each unit type \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+vector of units to send for the current round 
+\end{DoxyReturn}
+\Hypertarget{classInterpretStrategy_a834cac36ee0b4f0597d3de821792cd9c}\index{InterpretStrategy@{InterpretStrategy}!handleAssignment@{handleAssignment}}
+\index{handleAssignment@{handleAssignment}!InterpretStrategy@{InterpretStrategy}}
+\doxysubsubsection{\texorpdfstring{handleAssignment()}{handleAssignment()}}
+{\footnotesize\ttfamily \label{classInterpretStrategy_a834cac36ee0b4f0597d3de821792cd9c} 
+void Interpret\+Strategy\+::handle\+Assignment (\begin{DoxyParamCaption}\item[{const string \&}]{line}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Handles assignment of a variable to a value. 
+
+calculates the rhs of the expression, assigns the value to the possibly new variable \Hypertarget{classInterpretStrategy_aca1c971a417e9c8939dee4b54edc783c}\index{InterpretStrategy@{InterpretStrategy}!handleIf@{handleIf}}
+\index{handleIf@{handleIf}!InterpretStrategy@{InterpretStrategy}}
+\doxysubsubsection{\texorpdfstring{handleIf()}{handleIf()}}
+{\footnotesize\ttfamily \label{classInterpretStrategy_aca1c971a417e9c8939dee4b54edc783c} 
+void Interpret\+Strategy\+::handle\+If (\begin{DoxyParamCaption}\item[{const string \&}]{line}{, }\item[{vector$<$ \mbox{\hyperlink{classInterpretStrategy_1_1IfBlock}{If\+Block}} $>$ \&}]{condition\+Stack}{, }\item[{bool \&}]{is\+Active}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Handles IF statement. 
+
+calculates the condition, pushes the ifblock to the stack, sets the is\+Active flag \Hypertarget{classInterpretStrategy_a190b1446fee8e140ea5841976e6e70dc}\index{InterpretStrategy@{InterpretStrategy}!isAssignment@{isAssignment}}
+\index{isAssignment@{isAssignment}!InterpretStrategy@{InterpretStrategy}}
+\doxysubsubsection{\texorpdfstring{isAssignment()}{isAssignment()}}
+{\footnotesize\ttfamily \label{classInterpretStrategy_a190b1446fee8e140ea5841976e6e70dc} 
+bool Interpret\+Strategy\+::is\+Assignment (\begin{DoxyParamCaption}\item[{const string \&}]{line}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Check if line is an assignment. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em line} & Line to check \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if line contains assignment (=) but not comparison (==) 
+\end{DoxyReturn}
+\Hypertarget{classInterpretStrategy_a47f69ac0a062a4a405f84884ff04b5ae}\index{InterpretStrategy@{InterpretStrategy}!preprocessLine@{preprocessLine}}
+\index{preprocessLine@{preprocessLine}!InterpretStrategy@{InterpretStrategy}}
+\doxysubsubsection{\texorpdfstring{preprocessLine()}{preprocessLine()}}
+{\footnotesize\ttfamily \label{classInterpretStrategy_a47f69ac0a062a4a405f84884ff04b5ae} 
+string Interpret\+Strategy\+::preprocess\+Line (\begin{DoxyParamCaption}\item[{const string \&}]{line}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+strips whitespaces, removes comments, converts to uppercase 
+
+
+\begin{DoxyParams}{Parameters}
+{\em line} & line to preprocess \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+line without whitespaces and comments 
+\end{DoxyReturn}
+\Hypertarget{classInterpretStrategy_aacfbf1bc66d1eab9f6654d938237c991}\index{InterpretStrategy@{InterpretStrategy}!processStrategyFile@{processStrategyFile}}
+\index{processStrategyFile@{processStrategyFile}!InterpretStrategy@{InterpretStrategy}}
+\doxysubsubsection{\texorpdfstring{processStrategyFile()}{processStrategyFile()}}
+{\footnotesize\ttfamily \label{classInterpretStrategy_aacfbf1bc66d1eab9f6654d938237c991} 
+void Interpret\+Strategy\+::process\+Strategy\+File (\begin{DoxyParamCaption}\item[{bool \&}]{is\+Active}{, }\item[{vector$<$ \mbox{\hyperlink{classInterpretStrategy_1_1IfBlock}{If\+Block}} $>$ \&}]{condition\+Stack}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Processes the strategy file line by line. 
+
+process the strategy file line by line \Hypertarget{classInterpretStrategy_a270c45b68e4cd2c6cafb526bb39ddbae}\index{InterpretStrategy@{InterpretStrategy}!setContext@{setContext}}
+\index{setContext@{setContext}!InterpretStrategy@{InterpretStrategy}}
+\doxysubsubsection{\texorpdfstring{setContext()}{setContext()}}
+{\footnotesize\ttfamily \label{classInterpretStrategy_a270c45b68e4cd2c6cafb526bb39ddbae} 
+void Interpret\+Strategy\+::set\+Context (\begin{DoxyParamCaption}\item[{int}]{position}{, }\item[{const \mbox{\hyperlink{classTerrain}{Terrain}} \&}]{terrain}{, }\item[{const \mbox{\hyperlink{classObstacle}{Obstacle}} \&}]{obstacle}{, }\item[{bool}]{last\+Win}{, }\item[{const vector$<$ int $>$ \&}]{units\+Alive}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Sets the context for the current round. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em position} & -\/ current position on the field \\
+\hline
+{\em terrain} & -\/ current terrain \\
+\hline
+{\em obstacle} & -\/ current obstacle \\
+\hline
+{\em last\+Win} & -\/ whether the last round was won \\
+\hline
+{\em units\+Alive} & -\/ number of units alive for each unit type \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classInterpretStrategy_a16ded6f6c47d187bd11ffebf6fecc803}\index{InterpretStrategy@{InterpretStrategy}!validateConditionStack@{validateConditionStack}}
+\index{validateConditionStack@{validateConditionStack}!InterpretStrategy@{InterpretStrategy}}
+\doxysubsubsection{\texorpdfstring{validateConditionStack()}{validateConditionStack()}}
+{\footnotesize\ttfamily \label{classInterpretStrategy_a16ded6f6c47d187bd11ffebf6fecc803} 
+void Interpret\+Strategy\+::validate\+Condition\+Stack (\begin{DoxyParamCaption}\item[{const vector$<$ \mbox{\hyperlink{classInterpretStrategy_1_1IfBlock}{If\+Block}} $>$ \&}]{condition\+Stack}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+validate that all if blocks are properly closed 
+
+throws an error if the condition stack is not empty 
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+src/Strategy\+Parser.\+h\item 
+src/Strategy\+Parser.\+cpp\end{DoxyCompactItemize}

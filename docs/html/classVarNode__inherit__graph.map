@@ -1,0 +1,5 @@
+<map id="VarNode" name="VarNode">
+<area shape="rect" id="Node000001" title="Looks up the variable name in the Vars map and returns its value." alt="" coords="10,136,273,219"/>
+<area shape="rect" id="Node000002" href="$classAbstractNode.html" title="Abstract node class, each has a function to evaluate itself." alt="" coords="5,5,278,88"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="144,103,144,136,139,136,139,103"/>
+</map>

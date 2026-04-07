@@ -1,0 +1,80 @@
+\doxysection{None Class Reference}
+\hypertarget{classNone}{}\label{classNone}\index{None@{None}}
+
+
+Class for No obstacle.  
+
+
+
+
+{\ttfamily \#include $<$Terrain.\+h$>$}
+
+
+
+Inheritance diagram for None\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classNone__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for None\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classNone__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+string \mbox{\hyperlink{classNone_ae91fcd5b40c40cd7b4269582e65b661f}{name}} () const override
+\item 
+int \mbox{\hyperlink{classNone_a365b958e2b5a9d670da6c4a94b4a1de3}{get\+Code}} () const override
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{classObstacle}{Obstacle}}}
+\begin{DoxyCompactItemize}
+\item 
+virtual const \mbox{\hyperlink{classUnit}{Unit}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classObstacle_af8b963e3cd1ef74a4a614b7dc2b8b2f9}{required\+Unit}} () const
+\begin{DoxyCompactList}\small\item\em Get the unit required to pass the obstacle. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Additional Inherited Members}
+\doxysubsection*{Static Public Member Functions inherited from \mbox{\hyperlink{classObstacle}{Obstacle}}}
+\begin{DoxyCompactItemize}
+\item 
+static int {\bfseries num\+Of\+Obstacles} ()
+\begin{DoxyCompactList}\small\item\em Returns the number of obstacle types. \end{DoxyCompactList}\item 
+static unique\+\_\+ptr$<$ \mbox{\hyperlink{classObstacle}{Obstacle}} $>$ \mbox{\hyperlink{classObstacle_aec457ebea6d1bf78f17d3fb564ce0ef1}{create\+Obstacle\+By\+Index}} (int index)
+\begin{DoxyCompactList}\small\item\em Creates an obstacle object based on the given index, called by \doxylink{classGame_a5601341b2df25e4a1c7bda8dcadb4c2b}{Game\+::generate\+Game\+Field}. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Class for No obstacle. 
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classNone_a365b958e2b5a9d670da6c4a94b4a1de3}\index{None@{None}!getCode@{getCode}}
+\index{getCode@{getCode}!None@{None}}
+\doxysubsubsection{\texorpdfstring{getCode()}{getCode()}}
+{\footnotesize\ttfamily \label{classNone_a365b958e2b5a9d670da6c4a94b4a1de3} 
+int None\+::get\+Code (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classObstacle}{Obstacle}}.
+
+\Hypertarget{classNone_ae91fcd5b40c40cd7b4269582e65b661f}\index{None@{None}!name@{name}}
+\index{name@{name}!None@{None}}
+\doxysubsubsection{\texorpdfstring{name()}{name()}}
+{\footnotesize\ttfamily \label{classNone_ae91fcd5b40c40cd7b4269582e65b661f} 
+string None\+::name (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classObstacle}{Obstacle}}.
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+src/Terrain.\+h\end{DoxyCompactItemize}

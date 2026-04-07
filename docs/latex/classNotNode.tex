@@ -1,0 +1,76 @@
+\doxysection{Not\+Node Class Reference}
+\hypertarget{classNotNode}{}\label{classNotNode}\index{NotNode@{NotNode}}
+
+
+Not node class, returns the negation of the expression.  
+
+
+
+
+{\ttfamily \#include $<$Evaluator.\+h$>$}
+
+
+
+Inheritance diagram for Not\+Node\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=283pt]{classNotNode__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Not\+Node\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=283pt]{classNotNode__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classNotNode_aee659632b82227d49dac24ce92cb6624}\label{classNotNode_aee659632b82227d49dac24ce92cb6624} 
+{\bfseries Not\+Node} (bool\+\_\+ptr \&\&e)
+\item 
+bool \mbox{\hyperlink{classNotNode_a8c6620d3be6c844346773648aa51683c}{eval}} (Vars\+Map \&Vars) const override
+\begin{DoxyCompactList}\small\item\em Evaluate the node. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classNotNode_a9d9dfab3176896d8472d3dd9372b25b9}\label{classNotNode_a9d9dfab3176896d8472d3dd9372b25b9} 
+bool\+\_\+ptr {\bfseries expr}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Not node class, returns the negation of the expression. 
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classNotNode_a8c6620d3be6c844346773648aa51683c}\index{NotNode@{NotNode}!eval@{eval}}
+\index{eval@{eval}!NotNode@{NotNode}}
+\doxysubsubsection{\texorpdfstring{eval()}{eval()}}
+{\footnotesize\ttfamily \label{classNotNode_a8c6620d3be6c844346773648aa51683c} 
+bool Not\+Node\+::eval (\begin{DoxyParamCaption}\item[{Vars\+Map \&}]{Vars}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Evaluate the node. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em Vars} & Map of variables and their values \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+bool value of the node 
+\end{DoxyReturn}
+
+
+Implements \mbox{\hyperlink{classAbstractBoolNode_a9e776dd271630e5a06961856e94238e3}{Abstract\+Bool\+Node}}.
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+src/Evaluator.\+h\end{DoxyCompactItemize}

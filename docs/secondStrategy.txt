@@ -1,0 +1,17 @@
+TERRAIN = GET_TERRAIN()
+OBSTACLE = GET_OBSTACLE()
+a = 5
+IF TERRAIN == 2
+    CONSTRUCTORS = 8
+    LIGHT = 4
+ELSEIF TERRAIN == 0 
+    HEAVY = 7
+    NORMAL = 8
+ELSE
+    IF OBSTACLE == 0 || OBSTACLE == 1 
+        HEAVY = 3
+        HORSE = 2
+    ELSE
+        NORMAL = a
+    ENDIF
+ENDIF

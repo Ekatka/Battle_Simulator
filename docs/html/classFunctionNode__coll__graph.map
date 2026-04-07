@@ -1,0 +1,5 @@
+<map id="FunctionNode" name="FunctionNode">
+<area shape="rect" id="Node000001" title="function node, either returns a value that is in the Vars or returns the number of units alive" alt="" coords="5,136,424,238"/>
+<area shape="rect" id="Node000002" href="$classAbstractNode.html" title="Abstract node class, each has a function to evaluate itself." alt="" coords="78,5,351,88"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="218,103,218,136,212,136,212,103"/>
+</map>

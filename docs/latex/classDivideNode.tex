@@ -1,0 +1,79 @@
+\doxysection{Divide\+Node Class Reference}
+\hypertarget{classDivideNode}{}\label{classDivideNode}\index{DivideNode@{DivideNode}}
+
+
+division node  
+
+
+
+
+{\ttfamily \#include $<$Evaluator.\+h$>$}
+
+
+
+Inheritance diagram for Divide\+Node\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=328pt]{classDivideNode__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Divide\+Node\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=328pt]{classDivideNode__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classDivideNode_a9fea68cedae8ec642a3920ca4c202e9d}\label{classDivideNode_a9fea68cedae8ec642a3920ca4c202e9d} 
+{\bfseries Divide\+Node} (owner\+\_\+ptr\+\_\+t \&\&left, owner\+\_\+ptr\+\_\+t \&\&right)
+\item 
+val\+\_\+t \mbox{\hyperlink{classDivideNode_a45d7b18df181160d0ca809445a374cd4}{eval}} (Vars\+Map \&Vars) const override
+\begin{DoxyCompactList}\small\item\em Evaluate the node. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classDivideNode_a5d75fc5204e8496a9f55c5b96d8c5de5}\label{classDivideNode_a5d75fc5204e8496a9f55c5b96d8c5de5} 
+owner\+\_\+ptr\+\_\+t {\bfseries left\+\_\+}
+\item 
+\Hypertarget{classDivideNode_a2e984968e63ec909737fd6251ef6b16c}\label{classDivideNode_a2e984968e63ec909737fd6251ef6b16c} 
+owner\+\_\+ptr\+\_\+t {\bfseries right\+\_\+}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+division node 
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classDivideNode_a45d7b18df181160d0ca809445a374cd4}\index{DivideNode@{DivideNode}!eval@{eval}}
+\index{eval@{eval}!DivideNode@{DivideNode}}
+\doxysubsubsection{\texorpdfstring{eval()}{eval()}}
+{\footnotesize\ttfamily \label{classDivideNode_a45d7b18df181160d0ca809445a374cd4} 
+val\+\_\+t Divide\+Node\+::eval (\begin{DoxyParamCaption}\item[{Vars\+Map \&}]{Vars}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Evaluate the node. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em Vars} & Map of variables and their values \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Value of the node 
+\end{DoxyReturn}
+
+
+Implements \mbox{\hyperlink{classAbstractNode_a94568e13c3ad35ee7b5fb9a486cacaaa}{Abstract\+Node}}.
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+src/Evaluator.\+h\end{DoxyCompactItemize}

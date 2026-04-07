@@ -1,0 +1,82 @@
+\doxysection{Compare\+Node Class Reference}
+\hypertarget{classCompareNode}{}\label{classCompareNode}\index{CompareNode@{CompareNode}}
+
+
+Compare node class, returns the result of the comparison of the two expressions.  
+
+
+
+
+{\ttfamily \#include $<$Evaluator.\+h$>$}
+
+
+
+Inheritance diagram for Compare\+Node\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=339pt]{classCompareNode__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Compare\+Node\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=339pt]{classCompareNode__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classCompareNode_a4bd7ae0323c4c2a41f442a6bd2067a9c}\label{classCompareNode_a4bd7ae0323c4c2a41f442a6bd2067a9c} 
+{\bfseries Compare\+Node} (owner\+\_\+ptr\+\_\+t \&\&left, owner\+\_\+ptr\+\_\+t \&\&right, const string \&op)
+\item 
+bool \mbox{\hyperlink{classCompareNode_a792986f851bb7fbc1ccb67450e0a39d7}{eval}} (Vars\+Map \&Vars) const override
+\begin{DoxyCompactList}\small\item\em Evaluate the node. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classCompareNode_a47b5ca92487bad6429c6e44e2e5499bb}\label{classCompareNode_a47b5ca92487bad6429c6e44e2e5499bb} 
+owner\+\_\+ptr\+\_\+t {\bfseries left\+\_\+}
+\item 
+\Hypertarget{classCompareNode_a56245a0da95c5a6dc7bc2fb0c973893f}\label{classCompareNode_a56245a0da95c5a6dc7bc2fb0c973893f} 
+owner\+\_\+ptr\+\_\+t {\bfseries right\+\_\+}
+\item 
+\Hypertarget{classCompareNode_aacca3dde655fa370d6a2cc20b2673135}\label{classCompareNode_aacca3dde655fa370d6a2cc20b2673135} 
+string {\bfseries op\+\_\+}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Compare node class, returns the result of the comparison of the two expressions. 
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classCompareNode_a792986f851bb7fbc1ccb67450e0a39d7}\index{CompareNode@{CompareNode}!eval@{eval}}
+\index{eval@{eval}!CompareNode@{CompareNode}}
+\doxysubsubsection{\texorpdfstring{eval()}{eval()}}
+{\footnotesize\ttfamily \label{classCompareNode_a792986f851bb7fbc1ccb67450e0a39d7} 
+bool Compare\+Node\+::eval (\begin{DoxyParamCaption}\item[{Vars\+Map \&}]{Vars}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Evaluate the node. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em Vars} & Map of variables and their values \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+bool value of the node 
+\end{DoxyReturn}
+
+
+Implements \mbox{\hyperlink{classAbstractBoolNode_a9e776dd271630e5a06961856e94238e3}{Abstract\+Bool\+Node}}.
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+src/Evaluator.\+h\end{DoxyCompactItemize}

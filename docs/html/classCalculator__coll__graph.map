@@ -1,0 +1,5 @@
+<map id="Calculator" name="Calculator">
+<area shape="rect" id="Node000001" title="class that calculates value of expressions, holds evaluator, which parses it and is used to evaluate ..." alt="" coords="5,559,491,689"/>
+<area shape="rect" id="Node000002" href="$classEvaluator.html" title="Evaluator class, parses the expression and evaluates it." alt="" coords="70,5,427,497"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="251,497,251,542,246,542,246,497"/>
+</map>

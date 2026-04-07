@@ -1,0 +1,79 @@
+\doxysection{And\+Node Class Reference}
+\hypertarget{classAndNode}{}\label{classAndNode}\index{AndNode@{AndNode}}
+
+
+And node class.  
+
+
+
+
+{\ttfamily \#include $<$Evaluator.\+h$>$}
+
+
+
+Inheritance diagram for And\+Node\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=285pt]{classAndNode__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for And\+Node\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=285pt]{classAndNode__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classAndNode_a248bc557e84400998153e4eebe1e21bd}\label{classAndNode_a248bc557e84400998153e4eebe1e21bd} 
+{\bfseries And\+Node} (bool\+\_\+ptr \&\&left, bool\+\_\+ptr \&\&right)
+\item 
+bool \mbox{\hyperlink{classAndNode_ab7950f25394808e88e97b5df9ea0ce40}{eval}} (Vars\+Map \&Vars) const override
+\begin{DoxyCompactList}\small\item\em Evaluate the node. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classAndNode_aaf09b110b8c604b492f5b1d16f5727e2}\label{classAndNode_aaf09b110b8c604b492f5b1d16f5727e2} 
+bool\+\_\+ptr {\bfseries left\+\_\+}
+\item 
+\Hypertarget{classAndNode_a718446a77ccafc20a5d737ecd55bcb32}\label{classAndNode_a718446a77ccafc20a5d737ecd55bcb32} 
+bool\+\_\+ptr {\bfseries right\+\_\+}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+And node class. 
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classAndNode_ab7950f25394808e88e97b5df9ea0ce40}\index{AndNode@{AndNode}!eval@{eval}}
+\index{eval@{eval}!AndNode@{AndNode}}
+\doxysubsubsection{\texorpdfstring{eval()}{eval()}}
+{\footnotesize\ttfamily \label{classAndNode_ab7950f25394808e88e97b5df9ea0ce40} 
+bool And\+Node\+::eval (\begin{DoxyParamCaption}\item[{Vars\+Map \&}]{Vars}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Evaluate the node. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em Vars} & Map of variables and their values \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+bool value of the node 
+\end{DoxyReturn}
+
+
+Implements \mbox{\hyperlink{classAbstractBoolNode_a9e776dd271630e5a06961856e94238e3}{Abstract\+Bool\+Node}}.
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+src/Evaluator.\+h\end{DoxyCompactItemize}

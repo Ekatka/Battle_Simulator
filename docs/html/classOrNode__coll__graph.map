@@ -1,0 +1,5 @@
+<map id="OrNode" name="OrNode">
+<area shape="rect" id="Node000001" title="Or node class." alt="" coords="8,136,272,238"/>
+<area shape="rect" id="Node000002" href="$classAbstractBoolNode.html" title="Abstract boolean node class, has a function to evaluate itself." alt="" coords="5,5,275,88"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="143,103,143,136,138,136,138,103"/>
+</map>

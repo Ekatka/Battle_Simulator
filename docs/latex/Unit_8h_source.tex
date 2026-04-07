@@ -1,0 +1,69 @@
+\doxysection{Unit.\+h}
+\hypertarget{Unit_8h_source}{}\label{Unit_8h_source}\index{src/Unit.h@{src/Unit.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ UNIT\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ UNIT\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00016\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classUnit}{Unit}}\ \{}
+\DoxyCodeLine{00017\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{classUnit_a33361af029acdb5177052f40e6d4b18f}{\string~Unit}}()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{keyword}{virtual}\ std::string\ \mbox{\hyperlink{classUnit_a319c240c64414faec5f5a7197d559260}{getName}}()\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classUnit_a562101ae64df3b19b3a395fdfa4a4228}{getPosition}}()\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classUnit_a83782780559f91b6ea39d6d3251469ec}{getInitialCount}}()\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00028\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ std::vector<const\ Unit*>\&\ \mbox{\hyperlink{classUnit_a3e3b63090e33e3828db84bdaa7846126}{allUnits}}();}
+\DoxyCodeLine{00029\ \};}
+\DoxyCodeLine{00031\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classHorse}{Horse}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classUnit}{Unit}}\ \{}
+\DoxyCodeLine{00032\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00033\ \ \ \ \ std::string\ \mbox{\hyperlink{classHorse_a4b88b422a6be93afb6aebbdb84aefb31}{getName}}()\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classHorse_a9090b8cafa8c0dff4057588d8520eaba}{getPosition}}()\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00035\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classHorse_adc947fffd1ec0bc2ddcb93fcb5c0fc87}{getInitialCount}}()\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00036\ \};}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00039\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classHeavy}{Heavy}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classUnit}{Unit}}\ \{}
+\DoxyCodeLine{00040\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00041\ \ \ \ \ std::string\ \mbox{\hyperlink{classHeavy_aa018d695da6680071a024f87eead19c2}{getName}}()\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00042\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classHeavy_ae9ae707f190ecc942567c8e2e9bff7db}{getPosition}}()\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00043\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classHeavy_a59bb2f32fff8323ede51aa9f4f8d5cde}{getInitialCount}}()\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00044\ \};}
+\DoxyCodeLine{00045\ }
+\DoxyCodeLine{00047\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classLight}{Light}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classUnit}{Unit}}\ \{}
+\DoxyCodeLine{00048\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00049\ \ \ \ \ std::string\ \mbox{\hyperlink{classLight_a7742dbea1b40c5ee04c954abca6e6c30}{getName}}()\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00050\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classLight_abe790e25faae6c55e8bc7dd31a2dc7d0}{getPosition}}()\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00051\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classLight_a7fd4186e0c9517e6dacb30c15f4ed807}{getInitialCount}}()\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00052\ \};}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00055\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classConstructors}{Constructors}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classUnit}{Unit}}\ \{}
+\DoxyCodeLine{00056\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00057\ \ \ \ \ std::string\ \mbox{\hyperlink{classConstructors_ae6f13dd0c77994ae3a140d7af3bdf979}{getName}}()\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00058\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classConstructors_afc6ea9bc941098163c1869158be674c4}{getPosition}}()\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00059\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classConstructors_a4aeec9256311287e54c51c27e65e3755}{getInitialCount}}()\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00060\ \};}
+\DoxyCodeLine{00061\ }
+\DoxyCodeLine{00063\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classNormal}{Normal}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classUnit}{Unit}}\ \{}
+\DoxyCodeLine{00064\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00065\ \ \ \ \ std::string\ \mbox{\hyperlink{classNormal_ace34b96060dc7efec6c9e9663d17b0a6}{getName}}()\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00066\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classNormal_a81f38baf56a7e7b2884822fb07e73352}{getPosition}}()\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00067\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classNormal_abfff6c3d2de9b8ae32b873889215cdcb}{getInitialCount}}()\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00068\ \};}
+\DoxyCodeLine{00069\ }
+\DoxyCodeLine{00070\ \textcolor{comment}{//\ Find\ unit\ by\ name}}
+\DoxyCodeLine{00075\ \textcolor{keyword}{inline}\ \textcolor{keyword}{const}\ \mbox{\hyperlink{classUnit}{Unit}}*\ findUnitByName(\textcolor{keyword}{const}\ std::string\&\ name)\ \{}
+\DoxyCodeLine{00076\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keyword}{auto}\&\ units\ =\ \mbox{\hyperlink{classUnit_a3e3b63090e33e3828db84bdaa7846126}{Unit::allUnits}}();}
+\DoxyCodeLine{00077\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ \mbox{\hyperlink{classUnit}{Unit}}*\ unit\ :\ units)\ \{}
+\DoxyCodeLine{00078\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (unit-\/>getName()\ ==\ name)\ \{}
+\DoxyCodeLine{00079\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ unit;}
+\DoxyCodeLine{00080\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00081\ \ \ \ \ \}}
+\DoxyCodeLine{00082\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00083\ \}}
+\DoxyCodeLine{00084\ }
+\DoxyCodeLine{00085\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ UNIT\_H}}
+
+\end{DoxyCode}

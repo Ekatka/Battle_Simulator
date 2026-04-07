@@ -1,0 +1,69 @@
+\doxysection{Abstract\+Bool\+Node Class Reference}
+\hypertarget{classAbstractBoolNode}{}\label{classAbstractBoolNode}\index{AbstractBoolNode@{AbstractBoolNode}}
+
+
+Abstract boolean node class, has a function to evaluate itself.  
+
+
+
+
+{\ttfamily \#include $<$Evaluator.\+h$>$}
+
+
+
+Inheritance diagram for Abstract\+Bool\+Node\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classAbstractBoolNode__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Abstract\+Bool\+Node\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=283pt]{classAbstractBoolNode__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+virtual bool \mbox{\hyperlink{classAbstractBoolNode_a9e776dd271630e5a06961856e94238e3}{eval}} (Vars\+Map \&Vars) const =0
+\begin{DoxyCompactList}\small\item\em Evaluate the node. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Abstract boolean node class, has a function to evaluate itself. 
+
+used for to evaluate comparisons 
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classAbstractBoolNode_a9e776dd271630e5a06961856e94238e3}\index{AbstractBoolNode@{AbstractBoolNode}!eval@{eval}}
+\index{eval@{eval}!AbstractBoolNode@{AbstractBoolNode}}
+\doxysubsubsection{\texorpdfstring{eval()}{eval()}}
+{\footnotesize\ttfamily \label{classAbstractBoolNode_a9e776dd271630e5a06961856e94238e3} 
+virtual bool Abstract\+Bool\+Node\+::eval (\begin{DoxyParamCaption}\item[{Vars\+Map \&}]{Vars}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Evaluate the node. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em Vars} & Map of variables and their values \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+bool value of the node 
+\end{DoxyReturn}
+
+
+Implemented in \mbox{\hyperlink{classAndNode_ab7950f25394808e88e97b5df9ea0ce40}{And\+Node}}, \mbox{\hyperlink{classCompareNode_a792986f851bb7fbc1ccb67450e0a39d7}{Compare\+Node}}, \mbox{\hyperlink{classNotNode_a8c6620d3be6c844346773648aa51683c}{Not\+Node}}, and \mbox{\hyperlink{classOrNode_a19807f05d41f243f4734277813e9e722}{Or\+Node}}.
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+src/Evaluator.\+h\end{DoxyCompactItemize}

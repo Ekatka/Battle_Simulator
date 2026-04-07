@@ -1,0 +1,111 @@
+\doxysection{Unit Class Reference}
+\hypertarget{classUnit}{}\label{classUnit}\index{Unit@{Unit}}
+
+
+Class template for all units in the game.  
+
+
+
+
+{\ttfamily \#include $<$Unit.\+h$>$}
+
+
+
+Inheritance diagram for Unit\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classUnit__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Unit\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=319pt]{classUnit__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classUnit_a33361af029acdb5177052f40e6d4b18f}\label{classUnit_a33361af029acdb5177052f40e6d4b18f} 
+virtual {\bfseries \texorpdfstring{$\sim$}{\string~}\+Unit} ()=default
+\begin{DoxyCompactList}\small\item\em Virtual destructor. \end{DoxyCompactList}\item 
+virtual std\+::string \mbox{\hyperlink{classUnit_a319c240c64414faec5f5a7197d559260}{get\+Name}} () const =0
+\begin{DoxyCompactList}\small\item\em Get the human readable name of the unit. \end{DoxyCompactList}\item 
+virtual int \mbox{\hyperlink{classUnit_a562101ae64df3b19b3a395fdfa4a4228}{get\+Position}} () const =0
+\begin{DoxyCompactList}\small\item\em Get the position of the unit in the list of all units. \end{DoxyCompactList}\item 
+virtual int \mbox{\hyperlink{classUnit_a83782780559f91b6ea39d6d3251469ec}{get\+Initial\+Count}} () const =0
+\begin{DoxyCompactList}\small\item\em Get the initial count of the unit -\/ some units have different initial counts. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classUnit_a3e3b63090e33e3828db84bdaa7846126}\label{classUnit_a3e3b63090e33e3828db84bdaa7846126} 
+static const std\+::vector$<$ const \mbox{\hyperlink{classUnit}{Unit}} \texorpdfstring{$\ast$}{*} $>$ \& {\bfseries all\+Units} ()
+\begin{DoxyCompactList}\small\item\em Returns a vector of pointers to all unit types. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Class template for all units in the game. 
+
+\hypertarget{classUnit_autotoc_md3}{}\doxysubsubsubsection{\texorpdfstring{Adding a new unit type}{Adding a new unit type}}\label{classUnit_autotoc_md3}
+
+\begin{DoxyEnumerate}
+\item Declare a new class deriving from \doxylink{classUnit}{Unit}
+\item Implement {\ttfamily \doxylink{classUnit_a319c240c64414faec5f5a7197d559260}{get\+Name()}}, {\ttfamily \doxylink{classUnit_a562101ae64df3b19b3a395fdfa4a4228}{get\+Position()}}, and {\ttfamily \doxylink{classUnit_a83782780559f91b6ea39d6d3251469ec}{get\+Initial\+Count()}} in {\ttfamily Unit.\+cpp}.
+\item Add units address into all\+Units
+\item Add units effectiveness for each terrain in \doxylink{Terrain_8h_source}{Terrain.\+h}
+\item Modify the coding\+Documentation.\+md 
+\end{DoxyEnumerate}
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classUnit_a83782780559f91b6ea39d6d3251469ec}\index{Unit@{Unit}!getInitialCount@{getInitialCount}}
+\index{getInitialCount@{getInitialCount}!Unit@{Unit}}
+\doxysubsubsection{\texorpdfstring{getInitialCount()}{getInitialCount()}}
+{\footnotesize\ttfamily \label{classUnit_a83782780559f91b6ea39d6d3251469ec} 
+virtual int Unit\+::get\+Initial\+Count (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Get the initial count of the unit -\/ some units have different initial counts. 
+
+
+
+Implemented in \mbox{\hyperlink{classConstructors_a4aeec9256311287e54c51c27e65e3755}{Constructors}}, \mbox{\hyperlink{classHeavy_a59bb2f32fff8323ede51aa9f4f8d5cde}{Heavy}}, \mbox{\hyperlink{classHorse_adc947fffd1ec0bc2ddcb93fcb5c0fc87}{Horse}}, \mbox{\hyperlink{classLight_a7fd4186e0c9517e6dacb30c15f4ed807}{Light}}, and \mbox{\hyperlink{classNormal_abfff6c3d2de9b8ae32b873889215cdcb}{Normal}}.
+
+\Hypertarget{classUnit_a319c240c64414faec5f5a7197d559260}\index{Unit@{Unit}!getName@{getName}}
+\index{getName@{getName}!Unit@{Unit}}
+\doxysubsubsection{\texorpdfstring{getName()}{getName()}}
+{\footnotesize\ttfamily \label{classUnit_a319c240c64414faec5f5a7197d559260} 
+virtual std\+::string Unit\+::get\+Name (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Get the human readable name of the unit. 
+
+
+
+Implemented in \mbox{\hyperlink{classConstructors_ae6f13dd0c77994ae3a140d7af3bdf979}{Constructors}}, \mbox{\hyperlink{classHeavy_aa018d695da6680071a024f87eead19c2}{Heavy}}, \mbox{\hyperlink{classHorse_a4b88b422a6be93afb6aebbdb84aefb31}{Horse}}, \mbox{\hyperlink{classLight_a7742dbea1b40c5ee04c954abca6e6c30}{Light}}, and \mbox{\hyperlink{classNormal_ace34b96060dc7efec6c9e9663d17b0a6}{Normal}}.
+
+\Hypertarget{classUnit_a562101ae64df3b19b3a395fdfa4a4228}\index{Unit@{Unit}!getPosition@{getPosition}}
+\index{getPosition@{getPosition}!Unit@{Unit}}
+\doxysubsubsection{\texorpdfstring{getPosition()}{getPosition()}}
+{\footnotesize\ttfamily \label{classUnit_a562101ae64df3b19b3a395fdfa4a4228} 
+virtual int Unit\+::get\+Position (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Get the position of the unit in the list of all units. 
+
+
+
+Implemented in \mbox{\hyperlink{classConstructors_afc6ea9bc941098163c1869158be674c4}{Constructors}}, \mbox{\hyperlink{classHeavy_ae9ae707f190ecc942567c8e2e9bff7db}{Heavy}}, \mbox{\hyperlink{classHorse_a9090b8cafa8c0dff4057588d8520eaba}{Horse}}, \mbox{\hyperlink{classLight_abe790e25faae6c55e8bc7dd31a2dc7d0}{Light}}, and \mbox{\hyperlink{classNormal_a81f38baf56a7e7b2884822fb07e73352}{Normal}}.
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+src/Unit.\+h\item 
+src/Unit.\+cpp\end{DoxyCompactItemize}

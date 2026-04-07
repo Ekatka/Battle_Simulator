@@ -1,0 +1,5 @@
+<map id="MinusNode" name="MinusNode">
+<area shape="rect" id="Node000001" title="subtraction node" alt="" coords="5,136,333,238"/>
+<area shape="rect" id="Node000002" href="$classAbstractNode.html" title="Abstract node class, each has a function to evaluate itself." alt="" coords="33,5,306,88"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="172,103,172,136,167,136,167,103"/>
+</map>

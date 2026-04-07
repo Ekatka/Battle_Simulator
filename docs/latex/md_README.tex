@@ -1,0 +1,35 @@
+\chapter{Simulátor souboje strategií}
+\hypertarget{md_README}{}\label{md_README}\index{Simulátor souboje strategií@{Simulátor souboje strategií}}
+\label{md_README_autotoc_md4}%
+\Hypertarget{md_README_autotoc_md4}%
+\hypertarget{md_README_autotoc_md5}{}\doxysubsection{\texorpdfstring{Struktura}{Struktura}}\label{md_README_autotoc_md5}
+
+\begin{DoxyItemize}
+\item README.\+md -\/ tento soubor
+\item {\bfseries{docs/}} ~\newline
+
+\begin{DoxyItemize}
+\item {\ttfamily first\+Strategy.\+txt} -\/ příklad strategií
+\item {\ttfamily second\+Strategy.\+txt}
+\item {\ttfamily third\+Strategy.\+txt}
+\item {\ttfamily coding\+Documentation.\+md} — dokumentace pseudojazyka
+\item {\ttfamily README.\+md} — návod na instalaci, build a spuštění ~\newline
+
+\item {\ttfamily programming\+Documentation.\+md} — popis architektury
+\item {\ttfamily uml.\+png} — UML schéma tříd
+\end{DoxyItemize}
+\item {\bfseries{src/}}
+\begin{DoxyItemize}
+\item {\bfseries{{\ttfamily main.\+cpp}}} — inicializace logování (spdlog), načtení argumentů, spuštění hry ~\newline
+
+\item {\bfseries{{\ttfamily Game\+Manager.\texorpdfstring{$\ast$}{*}}}} — třídy {\ttfamily \doxylink{classGame}{Game}}, {\ttfamily \doxylink{classPlayer}{Player}}, {\ttfamily \doxylink{classGameField}{Game\+Field}}, zápis logů, hlavní herní smyčka ~\newline
+
+\item {\bfseries{{\ttfamily Game\+Definitions.\texorpdfstring{$\ast$}{*}}}} — definice {\ttfamily effectiveness} a {\ttfamily Needed\+Units} ~\newline
+
+\item {\bfseries{{\ttfamily Strategy\+Parser.\texorpdfstring{$\ast$}{*}}}} — čtení a parsování textové strategie do vektoru jednotek ~\newline
+
+\item {\bfseries{{\ttfamily \doxylink{classCalculator}{Calculator}.\texorpdfstring{$\ast$}{*}}}} — rozhraní k evaluaci výrazů a podmínek ~\newline
+
+\item {\bfseries{{\ttfamily \doxylink{classEvaluator}{Evaluator}.\texorpdfstring{$\ast$}{*}}}} — tvorba stromu výpočtů a výpočet hodnoty 
+\end{DoxyItemize}
+\end{DoxyItemize}

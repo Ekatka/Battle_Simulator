@@ -1,0 +1,28 @@
+\doxysection{Calculator.\+h}
+\hypertarget{Calculator_8h_source}{}\label{Calculator_8h_source}\index{src/Calculator.h@{src/Calculator.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ CALCULATOR\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ CALCULATOR\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <unordered\_map>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ "{}Evaluator.h"{}}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ "{}StrategyContext.h"{}}}
+\DoxyCodeLine{00008\ \textcolor{keyword}{using\ }VarsMap\ =\ std::unordered\_map<std::string,\ int>;}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00011\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classCalculator_adf568b2e0dacc9adf5b7d740622beb92}{Calculator}}\ \{}
+\DoxyCodeLine{00012\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00013\ \ \ \ \ \mbox{\hyperlink{classEvaluator}{Evaluator}}\ evaluator;}
+\DoxyCodeLine{00014\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00016\ \ \ \ \ \mbox{\hyperlink{classCalculator_adf568b2e0dacc9adf5b7d740622beb92}{Calculator}}();}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classCalculator_a5b8d57ef9d72595f58d6c8359831716f}{CalculateValue}}(\textcolor{keyword}{const}\ std::string\&\ expression,\ std::unordered\_map<std::string,\ int>\&\ Vars,}
+\DoxyCodeLine{00024\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{structStrategyContext}{StrategyContext}}\&\ context);}
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classCalculator_a24971fc942e95d52262e620eac2b1e8b}{CalculateCondition}}(\textcolor{keyword}{const}\ std::string\&\ expression,\ std::unordered\_map<std::string,\ int>\&\ Vars,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structStrategyContext}{StrategyContext}}\&\ context);}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ \};}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00034\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ CALCULATOR\_H}}
+
+\end{DoxyCode}

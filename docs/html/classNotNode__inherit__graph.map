@@ -1,0 +1,5 @@
+<map id="NotNode" name="NotNode">
+<area shape="rect" id="Node000001" title="Not node class, returns the negation of the expression." alt="" coords="10,136,270,219"/>
+<area shape="rect" id="Node000002" href="$classAbstractBoolNode.html" title="Abstract boolean node class, has a function to evaluate itself." alt="" coords="5,5,275,88"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="143,103,143,136,138,136,138,103"/>
+</map>

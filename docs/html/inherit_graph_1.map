@@ -1,0 +1,19 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" href="$classAbstractNode.html" title="Abstract node class, each has a function to evaluate itself." alt="" coords="5,179,107,203"/>
+<area shape="rect" id="Node000001" href="$classDivideNode.html" title="division node" alt="" coords="161,5,250,30"/>
+<area shape="poly" id="edge5_Node000000_Node000001" title=" " alt="" coords="67,163,101,103,125,71,153,41,171,28,174,33,156,45,129,74,106,106,72,166"/>
+<area shape="rect" id="Node000002" href="$classFunctionNode.html" title="function node, either returns a value that is in the Vars or returns the number of units alive" alt="" coords="155,55,257,79"/>
+<area shape="poly" id="edge6_Node000000_Node000002" title=" " alt="" coords="75,165,110,128,153,90,174,78,176,82,156,94,114,132,79,169"/>
+<area shape="rect" id="Node000003" href="$classMinusNode.html" title="subtraction node" alt="" coords="162,104,250,129"/>
+<area shape="poly" id="edge7_Node000000_Node000003" title=" " alt="" coords="95,169,178,127,180,132,97,174"/>
+<area shape="rect" id="Node000004" href="$classPlusNode.html" title="addition node" alt="" coords="167,153,245,178"/>
+<area shape="poly" id="edge8_Node000000_Node000004" title=" " alt="" coords="122,177,166,170,167,175,122,182"/>
+<area shape="rect" id="Node000005" href="$classRandNode.html" title="Generates a random integer in the range [min, max] (inclusive), throws runtime_error if min &gt; max." alt="" coords="165,203,247,227"/>
+<area shape="poly" id="edge9_Node000000_Node000005" title=" " alt="" coords="123,199,164,206,164,211,122,204"/>
+<area shape="rect" id="Node000006" href="$classTimesNode.html" title="multiplication node" alt="" coords="162,252,250,277"/>
+<area shape="poly" id="edge10_Node000000_Node000006" title=" " alt="" coords="98,208,180,249,178,254,96,213"/>
+<area shape="rect" id="Node000007" href="$classVarNode.html" title="Looks up the variable name in the Vars map and returns its value." alt="" coords="170,301,242,326"/>
+<area shape="poly" id="edge11_Node000000_Node000007" title=" " alt="" coords="80,213,114,250,156,286,177,298,174,303,153,290,110,254,76,217"/>
+<area shape="rect" id="Node000008" href="$classconstNode.html" title="constant node" alt="" coords="164,351,248,375"/>
+<area shape="poly" id="edge12_Node000000_Node000008" title=" " alt="" coords="72,216,106,275,129,307,156,336,174,348,171,352,153,340,125,311,101,278,67,219"/>
+</map>

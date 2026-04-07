@@ -1,0 +1,156 @@
+\doxysection{Player Class Reference}
+\hypertarget{classPlayer}{}\label{classPlayer}\index{Player@{Player}}
+
+
+\doxylink{classPlayer}{Player} class, holds players remaining units, strategy and information about the last round.  
+
+
+
+
+{\ttfamily \#include $<$Game\+Manager.\+h$>$}
+
+
+
+Collaboration diagram for Player\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classPlayer__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classPlayer_a49f82e1b15b8042e472dc10f5258e4e1}{Player}} (const string \&filename)
+\begin{DoxyCompactList}\small\item\em Constructor for \doxylink{classPlayer}{Player} class. \end{DoxyCompactList}\item 
+vector$<$ int $>$ \mbox{\hyperlink{classPlayer_ab9130cf49d8ada3ca1918037d08da6be}{play}} (int position, const \mbox{\hyperlink{classTerrain}{Terrain}} \&terrain, const \mbox{\hyperlink{classObstacle}{Obstacle}} \&obstacle, const vector$<$ int $>$ \&\mbox{\hyperlink{classPlayer_ad17ad149ceb0b7d7cdca8979bb139b48}{units\+Alive}})
+\begin{DoxyCompactList}\small\item\em Play one round of the game accordint to the strategy and the field information. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classPlayer_a3c3ab10ca1744a469e0e00b0ca45079d}{set\+Win}} (bool win)
+\begin{DoxyCompactList}\small\item\em set who won last round from player pov \end{DoxyCompactList}\item 
+\Hypertarget{classPlayer_a2a467568e9344a3a69d4eb435f4567c7}\label{classPlayer_a2a467568e9344a3a69d4eb435f4567c7} 
+vector$<$ int $>$ {\bfseries get\+Units\+Alive} () const
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classPlayer_a1988ba23819090d9ed4addc16c01bbca}\label{classPlayer_a1988ba23819090d9ed4addc16c01bbca} 
+void {\bfseries Set\+Start\+Units} ()
+\begin{DoxyCompactList}\small\item\em Set starting units for the player. \end{DoxyCompactList}\item 
+vector$<$ int $>$ \mbox{\hyperlink{classPlayer_a6194e91d821917d899bed1efdccad197}{Validate\+Move}} (vector$<$ int $>$ strategy)
+\begin{DoxyCompactList}\small\item\em making valid play out of the strategy (in case player wants to send more units than they have) \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classPlayer_af518e84c337c72e576d23370745f4a9d}{recount\+Alive}} (vector$<$ int $>$ strategy)
+\begin{DoxyCompactList}\small\item\em recount the units left after sending them \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classPlayer_ad17ad149ceb0b7d7cdca8979bb139b48}\label{classPlayer_ad17ad149ceb0b7d7cdca8979bb139b48} 
+vector$<$ int $>$ {\bfseries units\+Alive}
+\begin{DoxyCompactList}\small\item\em Vector of remaining units for each unit type. \end{DoxyCompactList}\item 
+\Hypertarget{classPlayer_a8e2ebc58a310ae005a5911b351f58e39}\label{classPlayer_a8e2ebc58a310ae005a5911b351f58e39} 
+\mbox{\hyperlink{classInterpretStrategy}{Interpret\+Strategy}} {\bfseries strategy\+Interpret}
+\begin{DoxyCompactList}\small\item\em Strategy interpreter object. \end{DoxyCompactList}\item 
+\Hypertarget{classPlayer_a25700321bb09a1fc5345fc6f769a57c0}\label{classPlayer_a25700321bb09a1fc5345fc6f769a57c0} 
+bool {\bfseries won\+Last\+Round}
+\begin{DoxyCompactList}\small\item\em Information about the last round. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\doxylink{classPlayer}{Player} class, holds players remaining units, strategy and information about the last round. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classPlayer_a49f82e1b15b8042e472dc10f5258e4e1}\index{Player@{Player}!Player@{Player}}
+\index{Player@{Player}!Player@{Player}}
+\doxysubsubsection{\texorpdfstring{Player()}{Player()}}
+{\footnotesize\ttfamily \label{classPlayer_a49f82e1b15b8042e472dc10f5258e4e1} 
+Player\+::\+Player (\begin{DoxyParamCaption}\item[{const string \&}]{filename}{}\end{DoxyParamCaption})}
+
+
+
+Constructor for \doxylink{classPlayer}{Player} class. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em filename} & Name of the strategy file \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classPlayer_ab9130cf49d8ada3ca1918037d08da6be}\index{Player@{Player}!play@{play}}
+\index{play@{play}!Player@{Player}}
+\doxysubsubsection{\texorpdfstring{play()}{play()}}
+{\footnotesize\ttfamily \label{classPlayer_ab9130cf49d8ada3ca1918037d08da6be} 
+vector$<$ int $>$ Player\+::play (\begin{DoxyParamCaption}\item[{int}]{position}{, }\item[{const \mbox{\hyperlink{classTerrain}{Terrain}} \&}]{terrain}{, }\item[{const \mbox{\hyperlink{classObstacle}{Obstacle}} \&}]{obstacle}{, }\item[{const vector$<$ int $>$ \&}]{units\+Alive}{}\end{DoxyParamCaption})}
+
+
+
+Play one round of the game accordint to the strategy and the field information. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em position} & Position on the field from players pov \\
+\hline
+{\em terrain} & \doxylink{classTerrain}{Terrain} object \\
+\hline
+{\em obstacle} & \doxylink{classObstacle}{Obstacle} object \\
+\hline
+{\em units\+Alive} & Vector of remaining units for each unit type \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+vector of units to send 
+\end{DoxyReturn}
+\Hypertarget{classPlayer_af518e84c337c72e576d23370745f4a9d}\index{Player@{Player}!recountAlive@{recountAlive}}
+\index{recountAlive@{recountAlive}!Player@{Player}}
+\doxysubsubsection{\texorpdfstring{recountAlive()}{recountAlive()}}
+{\footnotesize\ttfamily \label{classPlayer_af518e84c337c72e576d23370745f4a9d} 
+void Player\+::recount\+Alive (\begin{DoxyParamCaption}\item[{vector$<$ int $>$}]{strategy}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+recount the units left after sending them 
+
+
+\begin{DoxyParams}{Parameters}
+{\em strategy} & Vector of units to send \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classPlayer_a3c3ab10ca1744a469e0e00b0ca45079d}\index{Player@{Player}!setWin@{setWin}}
+\index{setWin@{setWin}!Player@{Player}}
+\doxysubsubsection{\texorpdfstring{setWin()}{setWin()}}
+{\footnotesize\ttfamily \label{classPlayer_a3c3ab10ca1744a469e0e00b0ca45079d} 
+void Player\+::set\+Win (\begin{DoxyParamCaption}\item[{bool}]{win}{}\end{DoxyParamCaption})}
+
+
+
+set who won last round from player pov 
+
+
+\begin{DoxyParams}{Parameters}
+{\em last} & round winner \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classPlayer_a6194e91d821917d899bed1efdccad197}\index{Player@{Player}!ValidateMove@{ValidateMove}}
+\index{ValidateMove@{ValidateMove}!Player@{Player}}
+\doxysubsubsection{\texorpdfstring{ValidateMove()}{ValidateMove()}}
+{\footnotesize\ttfamily \label{classPlayer_a6194e91d821917d899bed1efdccad197} 
+vector$<$ int $>$ Player\+::\+Validate\+Move (\begin{DoxyParamCaption}\item[{vector$<$ int $>$}]{strategy}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+making valid play out of the strategy (in case player wants to send more units than they have) 
+
+
+\begin{DoxyParams}{Parameters}
+{\em strategy} & Vector of units to send \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Vector of valid units to send -\/ capped to the maximum of this unit 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+src/Game\+Manager.\+h\item 
+src/Game\+Manager.\+cpp\end{DoxyCompactItemize}

@@ -1,0 +1,15 @@
+<map id="Player" name="Player">
+<area shape="rect" id="Node000001" title="Player class, holds players remaining units, strategy and information about the last round." alt="" coords="616,1281,984,1493"/>
+<area shape="rect" id="Node000002" href="$classInterpretStrategy.html" title="Strategy parser &#45; play according to the strategy file." alt="" coords="593,751,1006,1219"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="802,1219,802,1264,797,1264,797,1219"/>
+<area shape="rect" id="Node000003" href="$structStrategyContext.html" title="Context for the round." alt="" coords="494,573,722,675"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="637,674,669,735,665,738,632,676"/>
+<area shape="rect" id="Node000004" href="$classObstacle.html" title="Class for Obstacle &#45; what unit is required to pass the obstacle." alt="" coords="5,171,399,331"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="262,329,331,413,413,495,458,531,505,562,502,567,455,535,410,499,327,416,258,333"/>
+<area shape="rect" id="Node000005" href="$classTerrain.html" title="Class for terrain &#45; defines terrain effectiveness for each unit." alt="" coords="424,171,792,331"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="610,331,610,556,605,556,605,331"/>
+<area shape="rect" id="Node000006" href="$classCalculator.html" title="class that calculates value of expressions, holds evaluator, which parses it and is used to evaluate ..." alt="" coords="749,559,1235,689"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="960,691,935,738,930,735,955,688"/>
+<area shape="rect" id="Node000007" href="$classEvaluator.html" title="Evaluator class, parses the expression and evaluates it." alt="" coords="816,5,1173,497"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="995,497,995,542,990,542,990,497"/>
+</map>

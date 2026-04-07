@@ -1,0 +1,5 @@
+<map id="Forest" name="Forest">
+<area shape="rect" id="Node000001" title="Class for Forest terrain." alt="" coords="15,213,364,315"/>
+<area shape="rect" id="Node000002" href="$classTerrain.html" title="Class for terrain &#45; defines terrain effectiveness for each unit." alt="" coords="5,5,373,165"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="192,180,192,214,187,214,187,180"/>
+</map>
